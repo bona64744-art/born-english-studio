@@ -562,6 +562,7 @@ body{background:radial-gradient(1100px 380px at 85% -120px,color-mix(in srgb,var
 .pg-brand .lv{display:inline-block;margin-left:2mm;padding:.2mm 1.8mm;background:#1E4BD2;color:#fff;border-radius:.8mm;font-size:8pt;font-weight:600;vertical-align:.4mm}
 .q-stem{font-size:9.7pt;font-weight:700;line-height:1.45;margin-bottom:3mm;letter-spacing:-.01em}
 .q-stem b{margin-right:.6mm}
+.mixrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5e7eb}.mixrow b{min-width:84px}.mixrow input{width:64px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.mixrow{flex-wrap:wrap}.mixrow small{color:#667085;flex-basis:100%;line-height:1.4}.mixsum{margin-top:12px;padding:10px 12px;background:#eef3ff;border-radius:8px;font-size:13px}
 .q-box{border:.3mm solid #444;padding:2.4mm 3.2mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.7}.q-box .bt{text-align:center;font-weight:700;margin-bottom:1.2mm}.q-box>div+div{margin-top:.6mm}.b3{display:inline-block;min-width:16mm;border-bottom:.3mm solid #222;text-align:center}.b3 b{font-size:.9em}.opts.short{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 3mm}
 .q-given{border:.3mm solid #444;padding:2.4mm 3mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.6;text-align:justify;hyphens:auto}
 .q-passage{font-family:'Source Serif 4',serif;font-size:10.1pt;line-height:1.66;text-align:justify;hyphens:auto;word-break:normal;overflow-wrap:break-word}
@@ -3047,6 +3048,10 @@ function orderedQs(){
   const pn=q=>(parseInt(q.src.no,10)||0);
   const ci=q=>CAT_ORDER.indexOf(T[q.type].cat);
   const lv=q=>q.level==="상"?1:0;
+  const midSet=qs.length>0&&qs.every(q=>q.lv==="mid");
+  if(midSet&&(state.sort==="cycle"||state.sort==="cyclerand")){
+    return [...qs].sort((a,b)=>(grpOf(a)-grpOf(b))||(ci(a)-ci(b))||(ti(a.type)-ti(b.type))||(lv(a)-lv(b))||(pn(a)-pn(b)));
+  }
   if(state.sort==="cycle"||state.sort==="cyclerand"){
     // 1세트: 지문마다 한 문항씩 순서대로 → 2세트: 다시 처음 지문부터. 같은 지문의 문항이 이웃하지 않는다.
     const exOrder=[...new Set(qs.map(q=>q.src.exam))];
@@ -3401,7 +3406,62 @@ function itemsForPassage(P){
   const isBook = (P.kind||(state.srcMode==="book"?"book":""))==="book";
   return isBook ? base.concat(grammarItems()) : base;
 }
+/* ---------- 중등 회차 자동 구성 ---------- */
+const MIX_LISTS={
+  body:["topic","m_match_comb","mismatch","m_blank3","m_phrase","m_seq","blank","m_vocab_multi","m_match_count","m_voc3","m_refmc","gist"],
+  gram:["m_gsent_wrong","m_gram_comb","m_gsent_right","m_usage","m_gram_multi","m_convert","m_gram3"],
+  defn:["m_defn_wrong","m_defn_pick"],
+  dlg:["m_dlg","mismatch","m_dlg","m_match_comb","m_blank3"]
+};
+const MIX_LABEL={body:["본문 문제","본문 내용으로 주제·요지·내용 일치·빈칸·순서·어휘 등"],gram:["어법 문제","문장 어법·쓰임 비교·<보기> 조합 등"],defn:["영영풀이","영영풀이 알맞지 않은 것·알맞은 단어"],dlg:["대화문 문제","대화문 빈칸·내용 일치 등 (대화문 지문이 있을 때)"]};
+function mixCfg(){ if(!state._mixM){ const d={body:12,gram:7,defn:2,dlg:5}; let v=null; try{v=LS.get("bj-mixm",null)}catch(e){} state._mixM={...d,...(v||{})}; } return state._mixM }
+function mixTotal(){const c=mixCfg(); return ["body","gram","defn","dlg"].reduce((a,k)=>a+(+c[k]||0),0)}
+function mixCard(){
+  const c=mixCfg();
+  return `<section class="card mixcard"><h3>회차 구성 <small style="font-weight:400;color:var(--muted,#666)">자동</small></h3>
+    <p class="hint">지문을 넣으면 대화문과 본문을 자동으로 나누고, 아래 구성대로 유형과 지문을 알아서 배정합니다. 유형을 따로 고를 필요가 없습니다.</p>
+    ${["body","gram","defn","dlg"].map(k=>`<div class="mixrow"><b>${MIX_LABEL[k][0]}</b><input type="number" min="0" max="40" data-mix="${k}" value="${+c[k]||0}"><small>${MIX_LABEL[k][1]}</small></div>`).join("")}
+    <div class="mixsum" id="mixsum">한 회차 <b>${mixTotal()}</b>문항 · 문제지 순서는 본문 → 어법 → 영영풀이 → 대화문</div></section>`;
+}
+function mixItem(id,i,pos){
+  const t=T[id]; const lang=t.langs?(id==="topic"?"en":"ko"):undefined;
+  const level=(pos%3===2)?"상":"하";
+  return itemOf(id,level,lang);
+}
+function mixItems(){
+  const c=mixCfg(); const out={body:[],gram:[],defn:[],dlg:[]}; let pos=0;
+  ["body","gram","defn","dlg"].forEach(k=>{ const L=MIX_LISTS[k], n=Math.max(0,Math.min(40,+c[k]||0)); for(let i=0;i<n;i++) out[k].push(mixItem(L[i%L.length],i,pos++)); });
+  return out;
+}
+function mixTargets(){
+  const body=[], dlg=[];
+  expandPassages().forEach(P=>{
+    if(isDialogue(P.text)) dlg.push({...P,text:P.text});
+    else P.parts.forEach((_,pi)=>body.push(partPassage(P,P.parts,pi)));
+  });
+  return {body,dlg};
+}
+function mixNote(){
+  const {body,dlg}=mixTargets(); const m=mixItems(); const msg=[];
+  msg.push(`본문 ${body.length}개 · 대화문 ${dlg.length}개로 인식`);
+  if(!dlg.length&&m.dlg.length) msg.push(`대화문 지문이 없어 대화문 ${m.dlg.length}문항은 만들지 않습니다`);
+  if(!body.length&&(m.body.length+m.gram.length+m.defn.length)) msg.push(`본문 지문이 없어 본문·어법·영영풀이 ${m.body.length+m.gram.length+m.defn.length}문항은 만들지 않습니다`);
+  return `<br><span style="color:var(--blue)">${msg.join(" · ")}</span>`;
+}
+function buildMixUnits(){
+  const {body,dlg}=mixTargets(); const m=mixItems(); const units=[];
+  const place=(targets,items,tag)=>{
+    if(!targets.length) return;
+    const by=targets.map(()=>[]); items.forEach((it,i)=>by[i%targets.length].push(it));
+    by.forEach((its,ti)=>chunk(its,3).forEach((g,gi)=>units.push({id:`${tag}${ti}-${gi}-${targets[ti].key}`,p:targets[ti],types:g,status:"wait",questions:[]})));
+  };
+  place(body,[...m.body,...m.gram,...m.defn],"b");
+  place(dlg,m.dlg,"d");
+  return units;
+}
+function grpOf(q){const t=T[q.type]; if(!t) return 0; if(MIX_LISTS.gram.includes(q.type)||t.cat==="어법") return 1; if(MIX_LISTS.defn.includes(q.type)||q.type==="m_kw") return 2; if(t.dlg||isDialogue(q.orig)) return 3; return 0;}
 function buildUnits(){
+  if(isMid()) return buildMixUnits();
   const units=[];
   expandPassages().forEach(P=>{
     const items=itemsForPassage(P);
@@ -3434,7 +3494,7 @@ function renderTally(){
   const units=allUnits.length;
   const mins=Math.max(1,Math.round(units/5*1.3));
   const splitMsg = nParts>np ? `<br><span style="color:var(--blue)">${SPLIT_MAX}단어가 넘는 지문 ${Ps.filter(P=>P.parts.length>1).length}개를 ${nParts}개 부분(평균 ${Math.round(Ps.reduce((a,P)=>a+P.parts.reduce((b,t)=>b+wordCount(t),0),0)/nParts)}단어, 최대 ${Math.max(...Ps.flatMap(P=>P.parts.map(wordCount)))}단어)으로 나눠, 한 문제에 ${SPLIT_MIN}~${SPLIT_MAX}단어만 사용합니다</span>` : "";
-  el.innerHTML=`<b>${nQ}</b>문항 <span>(하 ${Math.round(nQ*ratio)} · 상 ${nQ-Math.round(nQ*ratio)})</span>${nQ?`<br>자동 검사와 교정 1회 · 예상 약 ${mins}분`:"<br>지문과 세트를 정해 주세요"}${nG?`<br><span style="color:var(--violet)">주요 문법 지정 문항 ${nG}개 포함</span>`:""}${splitMsg}`;
+  el.innerHTML=`<b>${nQ}</b>문항 <span>(하 ${Math.round(nQ*ratio)} · 상 ${nQ-Math.round(nQ*ratio)})</span>${nQ?`<br>자동 검사와 교정 1회 · 예상 약 ${mins}분`:"<br>지문과 세트를 정해 주세요"}${nG?`<br><span style="color:var(--violet)">주요 문법 지정 문항 ${nG}개 포함</span>`:""}${splitMsg}${isMid()?mixNote():""}`;
   const run=$("#run"); if(run) run.disabled=state.running||!np||!nQ||(sampleChecked&&!sample);
 }
 function onLessonsChanged(){ if(state.view==="notes") renderView(); }
@@ -6520,7 +6580,7 @@ function sourceCard(){
     <p class="hint" style="margin:10px 0 0">${isMid()?"중학교 교과서 문체로 새로 쓴 글이라 저작권 걱정 없이 쓸 수 있습니다. 글 유형을 '대화문'으로 하면 대화문 빈칸 문제에 쓸 지문이 만들어집니다.":"모의고사 문체로 새로 쓴 글이라 저작권 걱정 없이 쓸 수 있습니다. 학년을 고1로 두면 고1 모의고사 중에서도 쉬운 수준(짧은 문장, 기본 어휘)으로 씁니다."} 만든 뒤 표에서 직접 고칠 수 있습니다.</p>`;
   return `<section class="card"><h3>지문 가져오기</h3>
     <div class="seg3" style="margin:12px 0 14px">${seg.map(([k,l])=>`<button type="button" data-srcmode="${k}" aria-pressed="${mode===k}">${l}</button>`).join("")}</div>
-    ${panel}</section>${mode==="book"?grammarCard():""}`;
+    ${panel}</section>${mode==="book"&&!isMid()?grammarCard():""}`;
 }
 
 /* ================= 사용량 표시 (이 앱이 Claude를 부른 횟수) ================= */
@@ -9750,7 +9810,7 @@ function viewGen(){
   if(state.sub.gen==="result") return `<div class="phead"><div><h1>변형문제 결과</h1></div><span class="spacer"></span>${tabs}</div>`+viewResult();
   const g=state.gen;
   return `<div class="gen">
-    <div class="gen-left"><p class="lead">${isMid()?"<b>중등 변형문제</b> · ":""}선택한 세트는 모든 지문에 동일하게 적용합니다. <button class="link" type="button" data-allone="1">모든 유형 1문항씩 담기</button></p>${renderTypeCards()}<section class="card plan-card" id="plan">${planHTML()}</section></div>
+    <div class="gen-left">${isMid()?mixCard():`<p class="lead">선택한 세트는 모든 지문에 동일하게 적용합니다. <button class="link" type="button" data-allone="1">모든 유형 1문항씩 담기</button></p>${renderTypeCards()}<section class="card plan-card" id="plan">${planHTML()}</section>`}</div>
     <div class="gen-right">
       <section class="card"><h3>기본 정보</h3>
         <label class="field" style="margin-top:14px"><span>자료 제목</span><input data-g="title" value="${esc(g.title)}" placeholder="${isMid()?"예: 2026 중3 천재 영어 6과 변형문제":"예: 2026년 3월 고1 모의고사 변형"}"></label>
@@ -10117,8 +10177,15 @@ document.addEventListener("click",async e=>{
   if(t.closest("#imp-save")){commitImport();return}
   if(t.closest("#imp-cancel")){state.imp={...state.imp,passages:null,msg:""};renderView();return}
 });
-function refreshCards(){const el=document.querySelector(".gen-left"); if(el){const st=el.scrollTop; el.innerHTML=`<p class="lead">${isMid()?"<b>중등 변형문제</b> · ":""}선택한 세트는 모든 지문에 동일하게 적용합니다. <button class="link" type="button" data-allone="1">모든 유형 1문항씩 담기</button></p>`+renderTypeCards()+`<section class="card plan-card" id="plan">${planHTML()}</section>`; el.scrollTop=st;} renderTally();}
+function refreshCards(){const el=document.querySelector(".gen-left"); if(el&&isMid()){ renderTally(); return; } if(el){const st=el.scrollTop; el.innerHTML=`<p class="lead">${isMid()?"<b>중등 변형문제</b> · ":""}선택한 세트는 모든 지문에 동일하게 적용합니다. <button class="link" type="button" data-allone="1">모든 유형 1문항씩 담기</button></p>`+renderTypeCards()+`<section class="card plan-card" id="plan">${planHTML()}</section>`; el.scrollTop=st;} renderTally();}
 let draftT={};
+document.addEventListener("input",e=>{
+  const t=e.target; if(!(t&&t.dataset&&t.dataset.mix)) return;
+  const c=mixCfg(); c[t.dataset.mix]=Math.max(0,Math.min(40,parseInt(t.value,10)||0));
+  try{LS.set("bj-mixm",c)}catch(_){}
+  const el=$("#mixsum"); if(el) el.innerHTML=`한 회차 <b>${mixTotal()}</b>문항 · 문제지 순서는 본문 → 어법 → 영영풀이 → 대화문`;
+  renderTally();
+});
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.dataset&&lgInput(t)) return;
