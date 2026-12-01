@@ -4421,8 +4421,10 @@ const MT_TIERS=[
  {upto:10,level:"상",name:"고난도",diff:"고난도(수능 킬러 문항 수준). 추상적 논지와 함축, 문장 간 논리 전개를 끝까지 따라가야 풀리게 하고, 매력적인 오답(본문의 일부만 맞거나 논리 방향이 반대인 선택지)을 반드시 포함할 것. 선택지는 본문 어휘를 쓰지 않고 상위 개념으로 바꿔 쓸 것. 쉽게 소거되는 오답은 금지.",
   w:{blank:6,summary:3,irrelevant:1,order:2,insert:3,grammar_wrong:1,vocab_wrong:1,implication:3,topic:1,gist:1,title:1,mismatch:1}}];
 const MT_LANG_ALL={blank:1,summary:1,irrelevant:1,order:1,insert:1,grammar_wrong:1,vocab_wrong:1,implication:1,topic:1,gist:1,title:1,mismatch:1,claim:1,purpose:1};
-const mtTier=n=>MT_TIERS.find(t=>n<=t.upto)||MT_TIERS[2];
-state.mt=(()=>{ const d=LS.get("bj-mt-draft",null), o=LS.get("bj-mt-opts",null)||{}; return {kicker:(d&&d.kicker)||"", rows:(d&&d.rows)||[emptyRow()], savedAt:(d&&d.savedAt)||null, sets:Math.min(10,Math.max(1,parseInt(o.sets)||10)), per:Math.min(45,Math.max(5,parseInt(o.per)||22))}; })();
+const MT_SHORT=["하","중","상"];
+function mtTierIdx(n){const T0=(state.mt&&state.mt.sets)||10; if(T0===10) return n<=3?0:n<=6?1:2; return Math.min(2,Math.ceil(n/T0*3)-1)}
+const mtTier=n=>MT_TIERS[mtTierIdx(n)];
+state.mt=(()=>{ const d=LS.get("bj-mt-draft",null), o=LS.get("bj-mt-opts",null)||{}; return {kicker:(d&&d.kicker)||"", rows:(d&&d.rows)||[emptyRow()], savedAt:(d&&d.savedAt)||null, sets:Math.min(10,Math.max(1,(o.v===2?parseInt(o.sets):0)||3)), per:Math.min(45,Math.max(5,parseInt(o.per)||22))}; })();
 state.mtCur=1;
 function mtShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function mtPlan(setNo,n,used,uses){
@@ -4455,10 +4457,10 @@ function mtTally(){
   const btn=$("#mt-run"); if(btn) btn.disabled=!rows.length||state.running||(sampleChecked&&!sample);
 }
 function viewMt(){
-  const head=`<div class="phead"><div><h1>모의고사 회차</h1><p>지문을 넣으면 실제 모의고사처럼 회차별 시험지를 만듭니다. 한 회에서 지문마다 문제는 한 번만 나오고, 유형과 순서는 무작위입니다. 회차가 올라갈수록 어려워집니다(1~3 중간, 4~6 상향, 7~10 고난도).</p></div><span class="spacer"></span>${subTabs("mt",[["new","새로 만들기"],["result","결과"]])}</div>`;
+  const head=`<div class="phead"><div><h1>모의고사 회차</h1><p>지문을 넣으면 실제 모의고사처럼 회차별 시험지를 만듭니다. 한 회에서 지문마다 문제는 한 번만 나오고, 유형과 순서는 무작위입니다. 회차가 올라갈수록 어려워집니다(기본 3회차: 1회 하 · 2회 중 · 3회 상. 10회차로 늘리면 1~3 하, 4~6 중, 7~10 상).</p></div><span class="spacer"></span>${subTabs("mt",[["new","새로 만들기"],["result","결과"]])}</div>`;
   if(state.sub.mt==="result"){
     const sets=mtSets(), keys=Object.keys(sets).map(Number); const cur=sets[state.mtCur]?state.mtCur:keys[0];
-    const tabs=Array.from({length:state.mtN||keys.length},(_,i)=>i+1).map(k=>`<button type="button" data-mtset="${k}" aria-selected="${k===cur}">${k}회${sets[k]?` <small>${sets[k].length}</small>`:""}</button>`).join("");
+    const tabs=Array.from({length:state.mtN||keys.length},(_,i)=>i+1).map(k=>`<button type="button" data-mtset="${k}" aria-selected="${k===cur}">${k}회 <small>${MT_SHORT[mtTierIdx(k)]}</small>${sets[k]?` <small>${sets[k].length}</small>`:""}</button>`).join("");
     return head+`<div class="rbar"><div class="subtabs">${tabs}</div></div>
       <div class="rbar"><div class="subtabs">${[["q","문제지"],["a","해설지"],["log","교정 기록"]].map(([k,l])=>`<button type="button" data-rtab="${k}" aria-selected="${state.tab===k}">${l}</button>`).join("")}</div><span class="spacer"></span>
       <button class="btn" type="button" id="mt-print-q">이 회 문제지 인쇄</button><button class="btn" type="button" id="mt-print-a">이 회 해설지 인쇄</button><button class="btn" type="button" id="mt-print-all">전체 문제지 인쇄</button><button class="btn" type="button" id="mt-print-alla">전체 해설지 인쇄</button>${downloads?`<button class="btn" type="button" id="mt-save-q">이 회 문제지 저장</button><button class="btn" type="button" id="mt-save-a">이 회 해설지 저장</button>`:""}</div>
@@ -4507,7 +4509,7 @@ function mtRun(){
 function buildMtPages(kind,setNo){
   const sets=mtSets(), list=(sets[setNo]||[]).map((x,i)=>({q:x.q,n:i+1}));
   if(!list.length) return [];
-  const brand=`${(state.mt.kicker||"").trim()?state.mt.kicker.trim()+" · ":""}모의고사 ${setNo}회`;
+  const brand=`${(state.mt.kicker||"").trim()?state.mt.kicker.trim()+" · ":""}모의고사 ${setNo}회 · ${MT_SHORT[mtTierIdx(setNo)]}`;
   const blocks=kind==="q"?list.map(x=>({cat:`${setNo}회`,html:qHTML(x.q,x.n)})):[...keyHTML(list),...list.map(x=>({cat:"정답 및 해설",html:aHTML(x.q,x.n)}))];
   return paginate(blocks,kind,{cls:"mt",brand});
 }
@@ -10235,7 +10237,7 @@ document.addEventListener("input",e=>{
   if(t.dataset.t2){state.ta[t.dataset.t2]=t.value;clearTimeout(draftT.ta);draftT.ta=setTimeout(()=>saveDraft("ta"),500);return}
   if(t.dataset.r2){state.rf[t.dataset.r2]=t.value;clearTimeout(draftT.rf);draftT.rf=setTimeout(()=>saveDraft("rf"),500);return}
   if(t.dataset.m2){state.mt[t.dataset.m2]=t.value;clearTimeout(draftT.mt);draftT.mt=setTimeout(()=>saveDraft("mt"),500);return}
-  if(t.dataset.mtn){const lim=t.dataset.mtn==="sets"?[1,10]:[5,45]; state.mt[t.dataset.mtn]=Math.min(lim[1],Math.max(lim[0],parseInt(t.value)||lim[0])); LS.set("bj-mt-opts",{sets:state.mt.sets,per:state.mt.per}); mtTally(); return}
+  if(t.dataset.mtn){const lim=t.dataset.mtn==="sets"?[1,10]:[5,45]; state.mt[t.dataset.mtn]=Math.min(lim[1],Math.max(lim[0],parseInt(t.value)||lim[0])); LS.set("bj-mt-opts",{v:2,sets:state.mt.sets,per:state.mt.per}); mtTally(); return}
   if(t.dataset.p2){state.ps[t.dataset.p2]=t.value;clearTimeout(draftT.ps);draftT.ps=setTimeout(()=>saveDraft("ps"),500);return}
   if(t.dataset.pstype){const set=new Set(state.ps.types); if(t.checked) set.add(t.dataset.pstype); else set.delete(t.dataset.pstype); state.ps.types=PS_ORDER.filter(x=>set.has(x)); LS.set("bj-ps-types",state.ps.types); psTally(); return}
   if(t.dataset.b2){state.basic[t.dataset.b2]=t.value;clearTimeout(draftT.basic);draftT.basic=setTimeout(()=>saveDraft("basic"),500);return}
