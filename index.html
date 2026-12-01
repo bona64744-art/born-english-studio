@@ -563,6 +563,7 @@ body{background:radial-gradient(1100px 380px at 85% -120px,color-mix(in srgb,var
 .q-stem{font-size:9.7pt;font-weight:700;line-height:1.45;margin-bottom:3mm;letter-spacing:-.01em}
 .q-stem b{margin-right:.6mm}
 .mixrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5e7eb}.mixrow b{min-width:84px}.mixrow input{width:64px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.mixrow{flex-wrap:wrap}.mixrow small{color:#667085;flex-basis:100%;line-height:1.4}.mixsum{margin-top:12px;padding:10px 12px;background:#eef3ff;border-radius:8px;font-size:13px}
+.pg-brand span.rno{display:inline-block;margin-left:3mm;padding:.3mm 3mm;border:.45mm solid #1E4BD2;border-radius:1mm;color:#1E4BD2;font-size:12pt;font-weight:800;letter-spacing:0}.mixkw{padding:9px 0;border-top:1px solid #e5e7eb}.mixkw small{display:block;color:#667085;margin:3px 0 6px;line-height:1.4}.mixkw textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;resize:vertical}
 .q-box{border:.3mm solid #444;padding:2.4mm 3.2mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.7}.q-box .bt{text-align:center;font-weight:700;margin-bottom:1.2mm}.q-box>div+div{margin-top:.6mm}.b3{display:inline-block;min-width:16mm;border-bottom:.3mm solid #222;text-align:center}.b3 b{font-size:.9em}.opts.short{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 3mm}
 .q-given{border:.3mm solid #444;padding:2.4mm 3mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.6;text-align:justify;hyphens:auto}
 .q-passage{font-family:'Source Serif 4',serif;font-size:10.1pt;line-height:1.66;text-align:justify;hyphens:auto;word-break:normal;overflow-wrap:break-word}
@@ -3050,7 +3051,7 @@ function orderedQs(){
   const lv=q=>q.level==="상"?1:0;
   const midSet=qs.length>0&&qs.every(q=>q.lv==="mid");
   if(midSet&&(state.sort==="cycle"||state.sort==="cyclerand")){
-    return [...qs].sort((a,b)=>(grpOf(a)-grpOf(b))||(ci(a)-ci(b))||(ti(a.type)-ti(b.type))||(lv(a)-lv(b))||(pn(a)-pn(b)));
+    return [...qs].sort((a,b)=>((a.round||0)-(b.round||0))||(grpOf(a)-grpOf(b))||(ci(a)-ci(b))||(ti(a.type)-ti(b.type))||(lv(a)-lv(b))||(pn(a)-pn(b)));
   }
   if(state.sort==="cycle"||state.sort==="cyclerand"){
     // 1세트: 지문마다 한 문항씩 순서대로 → 2세트: 다시 처음 지문부터. 같은 지문의 문항이 이웃하지 않는다.
@@ -3082,7 +3083,7 @@ function measureSetup(cls){
   const m=$("#measure"); m.innerHTML=`<div class="page${cls?" "+cls:""}" style="position:static"><div class="col" id="mcol" style="width:87mm"></div><div id="mref" style="height:100mm"></div></div>`;
   pxPerMm = $("#mref").getBoundingClientRect().height/100 || 3.7795;
 }
-function paginate(blocks,kind,popt){
+function paginate(blocks,kind,popt,rno){
   measureSetup(popt?popt.cls:"");
   const col=$("#mcol"); const colH=252*pxPerMm;
   const heights=blocks.map(b=>{col.innerHTML=b.html;let h=col.scrollHeight; if(h>colH){col.innerHTML=`<div class="squeeze">${b.html}</div>`;h=col.scrollHeight;b.squeeze=true} return h});
@@ -3099,10 +3100,18 @@ function paginate(blocks,kind,popt){
     used+=h;
   });
   const s=state.set, academy=state.academy.trim();
-  return pages.map((p,i)=>`<div class="page${popt?" "+popt.cls:""}"><div class="pg-head"><div class="pg-brand"><b>${popt?popt.brand:s.level==="mid"?"중등 변형문제":"변형문제"}</b>${kind==="a"?"<span>정답 및 해설</span>":""}${!popt&&state.version!=="all"?`<span class="lv">${state.version} 버전</span>`:""}</div><div class="pg-src">${esc(s.title)}${academy?`<i>|</i>${esc(academy)}`:""}</div></div><div class="pg-body"><div class="col">${p.cols[0].join("")}</div><div class="col">${p.cols[1].join("")}</div></div><div class="pg-foot"><span>${esc(p.cat||"")}</span><span class="cp">${academy?esc(academy)+" 수업용 자료입니다. 무단 배포를 금합니다.":"수업용 자료입니다. 무단 배포를 금합니다."}</span><span>${i+1}</span></div></div>`);
+  return pages.map((p,i)=>`<div class="page${popt?" "+popt.cls:""}"><div class="pg-head"><div class="pg-brand"><b>${popt?popt.brand:s.level==="mid"?"중등 변형문제":"변형문제"}</b>${rno?`<span class="rno">제 ${rno}회</span>`:""}${kind==="a"?"<span>정답 및 해설</span>":""}${!popt&&state.version!=="all"?`<span class="lv">${state.version} 버전</span>`:""}</div><div class="pg-src">${esc(s.title)}${academy?`<i>|</i>${esc(academy)}`:""}</div></div><div class="pg-body"><div class="col">${p.cols[0].join("")}</div><div class="col">${p.cols[1].join("")}</div></div><div class="pg-foot"><span>${esc(p.cat||"")}</span><span class="cp">${academy?esc(academy)+" 수업용 자료입니다. 무단 배포를 금합니다.":"수업용 자료입니다. 무단 배포를 금합니다."}</span><span>${i+1}</span></div></div>`);
 }
 function buildPages(kind){
-  const list=orderedQs().map((q,i)=>({q,n:i+1}));
+  const all=orderedQs();
+  if(all.length&&all.every(q=>q.round)&&new Set(all.map(q=>q.round)).size>1){
+    return [...new Set(all.map(q=>q.round))].sort((a,b)=>a-b).flatMap(r=>{
+      const l=all.filter(q=>q.round===r).map((q,i)=>({q,n:i+1}));
+      return kind==="q"?paginate(l.map(x=>({cat:T[x.q.type].cat,html:qHTML(x.q,x.n)})),"q",undefined,r)
+        :paginate([...keyHTML(l),...l.map(x=>({cat:"정답 및 해설",html:aHTML(x.q,x.n)}))],"a",undefined,r);
+    });
+  }
+  const list=all.map((q,i)=>({q,n:i+1}));
   if(!list.length) return [];
   if(kind==="q") return paginate(list.map(x=>({cat:T[x.q.type].cat,html:qHTML(x.q,x.n)})),"q");
   return paginate([...keyHTML(list),...list.map(x=>({cat:"정답 및 해설",html:aHTML(x.q,x.n)}))],"a");
@@ -3414,23 +3423,30 @@ const MIX_LISTS={
   dlg:["m_dlg","mismatch","m_dlg","m_match_comb","m_blank3"]
 };
 const MIX_LABEL={body:["본문 문제","본문 내용으로 주제·요지·내용 일치·빈칸·순서·어휘 등"],gram:["어법 문제","문장 어법·쓰임 비교·<보기> 조합 등"],defn:["영영풀이","영영풀이 알맞지 않은 것·알맞은 단어"],dlg:["대화문 문제","대화문 빈칸·내용 일치 등 (대화문 지문이 있을 때)"]};
-function mixCfg(){ if(!state._mixM){ const d={body:12,gram:7,defn:2,dlg:5}; let v=null; try{v=LS.get("bj-mixm",null)}catch(e){} state._mixM={...d,...(v||{})}; } return state._mixM }
+function mixCfg(){ if(!state._mixM){ const d={body:12,gram:7,defn:2,dlg:5,rounds:10,kw:""}; let v=null; try{v=LS.get("bj-mixm",null)}catch(e){} state._mixM={...d,...(v||{})}; } return state._mixM }
 function mixTotal(){const c=mixCfg(); return ["body","gram","defn","dlg"].reduce((a,k)=>a+(+c[k]||0),0)}
+function mixRounds(){return Math.max(1,Math.min(10,parseInt(mixCfg().rounds,10)||1))}
+function tierOf(r){return r<=3?"easy":r<=6?"mid":"hard"}
+function mixKw(){return String(mixCfg().kw||"").split(/\n|,|;/).map(x=>x.trim()).filter(Boolean)}
+function mixSumHTML(){const r=mixRounds(); return `한 회차 <b>${mixTotal()}</b>문항 × <b>${r}</b>회차 = <b>${mixTotal()*r}</b>문항<br>순서: 본문 → 어법 → 영영풀이 → 대화문 · 1~3회 쉬움 / 4~6회 보통 / 7~10회 어려움`}
 function mixCard(){
   const c=mixCfg();
   return `<section class="card mixcard"><h3>회차 구성 <small style="font-weight:400;color:var(--muted,#666)">자동</small></h3>
     <p class="hint">지문을 넣으면 대화문과 본문을 자동으로 나누고, 아래 구성대로 유형과 지문을 알아서 배정합니다. 유형을 따로 고를 필요가 없습니다.</p>
     ${["body","gram","defn","dlg"].map(k=>`<div class="mixrow"><b>${MIX_LABEL[k][0]}</b><input type="number" min="0" max="40" data-mix="${k}" value="${+c[k]||0}"><small>${MIX_LABEL[k][1]}</small></div>`).join("")}
-    <div class="mixsum" id="mixsum">한 회차 <b>${mixTotal()}</b>문항 · 문제지 순서는 본문 → 어법 → 영영풀이 → 대화문</div></section>`;
+    <div class="mixrow"><b>회차 수</b><input type="number" min="1" max="10" data-mix="rounds" value="${mixRounds()}"><small>1~3회 쉽게 · 4~6회 조금 어렵게 · 7~10회 난이도 있게. 회차끼리 같은 문제가 나오지 않게 만듭니다.</small></div>
+    <div class="mixkw"><b>어법 키워드</b><small>이 단원에서 꼭 나오는 어법을 한 줄에 하나씩 적으세요. 어법 문항이 이 키워드를 돌아가며 다룹니다. 비워 두면 자동으로 고릅니다.</small><textarea data-mixkw="1" rows="4" placeholder="예)\nto부정사의 명사적 용법\n현재완료\n비교급과 최상급\n수동태">${esc(mixCfg().kw||"")}</textarea></div>
+    <div class="mixsum" id="mixsum">${mixSumHTML()}</div></section>`;
 }
-function mixItem(id,i,pos){
+function mixItem(id,r,pos,focus){
   const t=T[id]; const lang=t.langs?(id==="topic"?"en":"ko"):undefined;
-  const level=(pos%3===2)?"상":"하";
-  return itemOf(id,level,lang);
+  const tier=tierOf(r); const level=tier==="easy"?"하":tier==="hard"?"상":(pos%2?"상":"하");
+  const it=itemOf(id,level,lang); if(focus) it.focus={name:focus,unit:""}; it.round=r; return it;
 }
-function mixItems(){
-  const c=mixCfg(); const out={body:[],gram:[],defn:[],dlg:[]}; let pos=0;
-  ["body","gram","defn","dlg"].forEach(k=>{ const L=MIX_LISTS[k], n=Math.max(0,Math.min(40,+c[k]||0)); for(let i=0;i<n;i++) out[k].push(mixItem(L[i%L.length],i,pos++)); });
+function mixItems(r){
+  r=r||1; const c=mixCfg(), kws=mixKw(); const out={body:[],gram:[],defn:[],dlg:[]}; let pos=0;
+  ["body","gram","defn","dlg"].forEach(k=>{ const L=MIX_LISTS[k], n=Math.max(0,Math.min(40,+c[k]||0));
+    for(let i=0;i<n;i++){ const fk=(k==="gram"&&kws.length)?kws[(i+(r-1)*n)%kws.length]:null; out[k].push(mixItem(L[(i+r-1)%L.length],r,pos++,fk)); } });
   return out;
 }
 function mixTargets(){
@@ -3442,21 +3458,24 @@ function mixTargets(){
   return {body,dlg};
 }
 function mixNote(){
-  const {body,dlg}=mixTargets(); const m=mixItems(); const msg=[];
-  msg.push(`본문 ${body.length}개 · 대화문 ${dlg.length}개로 인식`);
+  const {body,dlg}=mixTargets(); const m=mixItems(1); const msg=[];
+  msg.push(`${mixRounds()}회차 · 본문 ${body.length}개 · 대화문 ${dlg.length}개로 인식`);
   if(!dlg.length&&m.dlg.length) msg.push(`대화문 지문이 없어 대화문 ${m.dlg.length}문항은 만들지 않습니다`);
   if(!body.length&&(m.body.length+m.gram.length+m.defn.length)) msg.push(`본문 지문이 없어 본문·어법·영영풀이 ${m.body.length+m.gram.length+m.defn.length}문항은 만들지 않습니다`);
   return `<br><span style="color:var(--blue)">${msg.join(" · ")}</span>`;
 }
 function buildMixUnits(){
-  const {body,dlg}=mixTargets(); const m=mixItems(); const units=[];
-  const place=(targets,items,tag)=>{
-    if(!targets.length) return;
-    const by=targets.map(()=>[]); items.forEach((it,i)=>by[i%targets.length].push(it));
-    by.forEach((its,ti)=>chunk(its,3).forEach((g,gi)=>units.push({id:`${tag}${ti}-${gi}-${targets[ti].key}`,p:targets[ti],types:g,status:"wait",questions:[]})));
-  };
-  place(body,[...m.body,...m.gram,...m.defn],"b");
-  place(dlg,m.dlg,"d");
+  const {body,dlg}=mixTargets(); const units=[];
+  for(let r=1;r<=mixRounds();r++){
+    const m=mixItems(r);
+    const place=(targets,items,tag)=>{
+      if(!targets.length) return;
+      const by=targets.map(()=>[]); items.forEach((it,i)=>by[(i+r-1)%targets.length].push(it));
+      by.forEach((its,ti)=>chunk(its,3).forEach((g,gi)=>units.push({id:`R${r}${tag}${ti}-${gi}-${targets[ti].key}`,round:r,p:targets[ti],types:g,status:"wait",questions:[]})));
+    };
+    place(body,[...m.body,...m.gram,...m.defn],"b");
+    place(dlg,m.dlg,"d");
+  }
   return units;
 }
 function grpOf(q){const t=T[q.type]; if(!t) return 0; if(MIX_LISTS.gram.includes(q.type)||t.cat==="어법") return 1; if(MIX_LISTS.defn.includes(q.type)||q.type==="m_kw") return 2; if(t.dlg||isDialogue(q.orig)) return 3; return 0;}
@@ -3554,7 +3573,7 @@ function renderRunState(){
   renderTally();
 }
 function assembleSet(){
-  const qs=state.units.flatMap(u=>u.questions||[]);
+  const qs=state.units.flatMap(u=>(u.questions||[]).map(q=>{ if(u.round) q.round=u.round; return q; }));
   state.set={...state.set,questions:qs,demo:false};
   LS.set("jp-set",state.set);
   if((state.view==="gen"&&state.sub.gen==="result")||(state.view==="ps"&&state.sub.ps==="result")||(state.view==="mt"&&state.sub.mt==="result")) renderSheets();
@@ -10180,10 +10199,12 @@ document.addEventListener("click",async e=>{
 function refreshCards(){const el=document.querySelector(".gen-left"); if(el&&isMid()){ renderTally(); return; } if(el){const st=el.scrollTop; el.innerHTML=`<p class="lead">${isMid()?"<b>중등 변형문제</b> · ":""}선택한 세트는 모든 지문에 동일하게 적용합니다. <button class="link" type="button" data-allone="1">모든 유형 1문항씩 담기</button></p>`+renderTypeCards()+`<section class="card plan-card" id="plan">${planHTML()}</section>`; el.scrollTop=st;} renderTally();}
 let draftT={};
 document.addEventListener("input",e=>{
-  const t=e.target; if(!(t&&t.dataset&&t.dataset.mix)) return;
-  const c=mixCfg(); c[t.dataset.mix]=Math.max(0,Math.min(40,parseInt(t.value,10)||0));
+  const t=e.target; if(!(t&&t.dataset&&(t.dataset.mix||t.dataset.mixkw))) return;
+  const c=mixCfg();
+  if(t.dataset.mixkw) c.kw=t.value;
+  else c[t.dataset.mix]=t.dataset.mix==="rounds"?Math.max(1,Math.min(10,parseInt(t.value,10)||1)):Math.max(0,Math.min(40,parseInt(t.value,10)||0));
   try{LS.set("bj-mixm",c)}catch(_){}
-  const el=$("#mixsum"); if(el) el.innerHTML=`한 회차 <b>${mixTotal()}</b>문항 · 문제지 순서는 본문 → 어법 → 영영풀이 → 대화문`;
+  const el=$("#mixsum"); if(el) el.innerHTML=mixSumHTML();
   renderTally();
 });
 document.addEventListener("input",e=>{
