@@ -1808,10 +1808,10 @@ function ckey(id,lang,level){return `${isMid()?"M|":""}${id}|${lang||""}|${level
 const SHORT={unanswerable:"답할 수 없는 질문",inference:"내용 추론",m_mood:"심경 변화",m_dlg:"대화문 빈칸",m_refmc:"지칭 대상 (다른 하나)",m_gram3:"어법 A·B·C 고르기",m_gram_multi:"어법 틀린 것끼리",m_voc3:"어휘 A·B·C 고르기",m_vocab_multi:"어휘 부적절한 것끼리",m_fillw:"빈칸 단어 쓰기",m_ref:"지칭 대상 쓰기",m_qa:"영문 질문 답하기",m_trans:"문장 해석하기",m_kw:"영영풀이 단어",purpose:"목적",claim:"주장",gist:"요지",topic:"주제",title:"제목",summary:"요약문",blank:"빈칸",order:"순서",insert:"삽입",irrelevant:"무관한 문장",match:"일치",mismatch:"불일치",grammar_wrong:"어법 (틀린 것)",grammar_right:"어법 (옳은 것)",vocab_wrong:"어휘 (부적절)",vocab_right:"어휘 (적절)",implication:"함축 의미",grammar_fix:"어법 고쳐 쓰기",form:"어형 변화",transform:"문장 전환",arrange:"어순 배열",compose:"조건 영작"};
 const CARD_ORDER={"대의파악":["title","topic","gist","purpose","claim","m_mood","summary"]};
 function typesIn(cat){const o=CARD_ORDER[cat]; const l=TYPES.filter(t=>t.cat===cat&&visT(t)); return (o?o.map(id=>T[id]).filter(Boolean).concat(l.filter(t=>!o.includes(t.id))):l).filter(visT)}
-function vLabel(t,lang,level){return lang?`${langLabel(lang)} ${level}`:`${SHORT[t.id].replace(/ \(.*\)$/,"")} (${level})`}
+function vLabel(t,lang,level){return lang?`${langLabel(lang)} ${level}`:`${(SHORT[t.id]||t.name).replace(/ \(.*\)$/,"")} (${level})`}
 function planHTML(){
   const rows=[]; let total=0;
-  CAT_ORDER.forEach(cat=>typesIn(cat).forEach(t=>variantsOf(t).forEach(([l,v])=>{const n=state.counts[ckey(t.id,l,v)]||0; if(n){total+=n; rows.push(`<li><span class="pc">${esc(CAT_LABEL[cat])}</span><b>${esc(SHORT[t.id])}</b> ${esc([langLabel(l),v].filter(Boolean).join(" "))}<em>×${n}</em></li>`);}})));
+  CAT_ORDER.forEach(cat=>typesIn(cat).forEach(t=>variantsOf(t).forEach(([l,v])=>{const n=state.counts[ckey(t.id,l,v)]||0; if(n){total+=n; rows.push(`<li><span class="pc">${esc(CAT_LABEL[cat])}</span><b>${esc(SHORT[t.id]||t.name)}</b> ${esc([langLabel(l),v].filter(Boolean).join(" "))}<em>×${n}</em></li>`);}})));
   const np=filledRows("gen").length;
   return `<div class="plan-h"><h3>만들 문항</h3><span>지문 ${np} × 세트 ${total} = <b>${np*total}</b>문항</span></div>${rows.length?`<ul class="plan">${rows.join("")}</ul>`:`<p class="hint" style="margin:6px 0 0">왼쪽에서 유형별 문항 수를 정하면 여기에 표시됩니다.</p>`}`;
 }
@@ -1829,7 +1829,7 @@ function renderTypeCards(){
         <button class="fold" type="button" data-fold="${cat}" aria-label="${state.folded[cat]?"펼치기":"접기"}">${state.folded[cat]?"▼":"▲"}</button>
         <button class="mini" type="button" data-reset="${cat}">초기화</button></header>
       <p class="sub">하/상${langs?" · (영)/(한)":""}${cat==="내용일치"?" · 상은 적용·추론형":""}</p>
-      <div class="tb">${list.map(t=>`<div class="ttype"><h4>${esc(SHORT[t.id])}</h4><div class="cgrid">${variantsOf(t).map(([l,v])=>{const k=ckey(t.id,l,v),c=state.counts[k]||0;return `<div class="ctr${c?" on":""}"><span>${esc(vLabel(t,l,v))}</span><div class="stp"><button type="button" data-dec="${k}" aria-label="줄이기">−</button><output>${c}</output><button type="button" data-inc="${k}" aria-label="늘리기">+</button></div></div>`}).join("")}</div></div>`).join("")}
+      <div class="tb">${list.map(t=>`<div class="ttype"><h4>${esc(SHORT[t.id]||t.name)}</h4><div class="cgrid">${variantsOf(t).map(([l,v])=>{const k=ckey(t.id,l,v),c=state.counts[k]||0;return `<div class="ctr${c?" on":""}"><span>${esc(vLabel(t,l,v))}</span><div class="stp"><button type="button" data-dec="${k}" aria-label="줄이기">−</button><output>${c}</output><button type="button" data-inc="${k}" aria-label="늘리기">+</button></div></div>`}).join("")}</div></div>`).join("")}
         <button class="btn block fill" type="button" data-fillcat="${cat}">모두 넣기 (+1)</button></div>
     </section>`;
   }).join("");
