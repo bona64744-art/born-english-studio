@@ -562,6 +562,7 @@ body{background:radial-gradient(1100px 380px at 85% -120px,color-mix(in srgb,var
 .pg-brand .lv{display:inline-block;margin-left:2mm;padding:.2mm 1.8mm;background:#1E4BD2;color:#fff;border-radius:.8mm;font-size:8pt;font-weight:600;vertical-align:.4mm}
 .q-stem{font-size:9.7pt;font-weight:700;line-height:1.45;margin-bottom:3mm;letter-spacing:-.01em}
 .q-stem b{margin-right:.6mm}
+.q-box{border:.3mm solid #444;padding:2.4mm 3.2mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.7}.q-box .bt{text-align:center;font-weight:700;margin-bottom:1.2mm}.q-box>div+div{margin-top:.6mm}.b3{display:inline-block;min-width:16mm;border-bottom:.3mm solid #222;text-align:center}.b3 b{font-size:.9em}.opts.short{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 3mm}
 .q-given{border:.3mm solid #444;padding:2.4mm 3mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.6;text-align:justify;hyphens:auto}
 .q-passage{font-family:'Source Serif 4',serif;font-size:10.1pt;line-height:1.66;text-align:justify;hyphens:auto;word-break:normal;overflow-wrap:break-word}
 .q-passage p{margin:0 0 1.6mm}
@@ -1565,7 +1566,20 @@ const TYPES = [
   {id:"m_ref",lv:"mid",cat:"서술형",name:"지칭 대상 쓰기",stem:"밑줄 친 부분이 가리키는 것을 본문에서 찾아 쓰시오.",kind:"short",sub:"ref"},
   {id:"m_qa",lv:"mid",cat:"서술형",name:"영문 질문 답하기",stem:"다음 질문에 대한 답을 본문의 내용에 맞게 완전한 영어 문장으로 쓰시오.",kind:"short",sub:"qa"},
   {id:"m_trans",lv:"mid",cat:"서술형",name:"문장 해석하기",stem:"다음 문장을 우리말로 옮기시오.",kind:"short",sub:"trans"},
-  {id:"m_kw",lv:"mid",cat:"서술형",name:"영영풀이 단어 쓰기",stem:"다음 영영풀이에 해당하는 단어를 본문에서 찾아 쓰시오.",kind:"short",sub:"kw"}
+  {id:"m_kw",lv:"mid",cat:"서술형",name:"영영풀이 단어 쓰기",stem:"다음 영영풀이에 해당하는 단어를 본문에서 찾아 쓰시오.",kind:"short",sub:"kw"},
+  {id:"m_defn_wrong",lv:"mid",cat:"어휘",name:"영영풀이 알맞지 않은 것",stem:"다음 단어에 대한 영영풀이가 알맞지 않은 것은?",kind:"mc",opt:"en",np:true},
+  {id:"m_defn_pick",lv:"mid",cat:"어휘",name:"영영풀이에 맞는 단어",stem:"다음 영영풀이에 해당하는 단어로 알맞은 것은?",kind:"box",shuf:true},
+  {id:"m_phrase",lv:"mid",cat:"어휘",name:"표현의 우리말 뜻",stem:"윗글에 쓰인 표현의 우리말 의미로 알맞지 않은 것은?",kind:"box",pass:true,shuf:true},
+  {id:"m_usage",lv:"mid",cat:"어법",name:"밑줄 쓰임이 다른 것",stem:"다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",kind:"mc",opt:"en",np:true},
+  {id:"m_gsent_wrong",lv:"mid",cat:"어법",name:"어법상 어색한 문장",stem:"다음 중 어법상 어색한 문장은?",kind:"mc",opt:"en",np:true},
+  {id:"m_gsent_right",lv:"mid",cat:"어법",name:"어법상 올바른 문장",stem:"다음 중 어법상 올바른 문장은?",kind:"mc",opt:"en",np:true},
+  {id:"m_convert",lv:"mid",cat:"어법",name:"문장 전환 의미 다른 것",stem:"다음 중 짝지어진 두 문장의 의미가 서로 다른 것은?",kind:"mc",opt:"en",np:true},
+  {id:"m_gram_comb",lv:"mid",cat:"어법",name:"<보기> 어법 올바른 것끼리",stem:"다음 <보기>의 ⓐ~ⓓ 중, 어법상 올바른 것을 모두 골라 짝지은 것은?",kind:"box",lab:true,boxTitle:true},
+  {id:"m_match_comb",lv:"mid",cat:"내용일치",name:"<보기> 내용 일치 짝짓기",stem:"다음 <보기>의 ⓐ~ⓓ 중, 윗글의 내용과 일치하는 것을 모두 골라 짝지은 것은?",kind:"box",pass:true,lab:true,boxTitle:true},
+  {id:"m_match_count",lv:"mid",cat:"내용일치",name:"<보기> 일치 문장 개수",stem:"다음 <보기> 중, 윗글의 내용과 일치하는 문장의 개수는?",kind:"box",pass:true,lab:true,boxTitle:true},
+  {id:"m_blank3",lv:"mid",cat:"빈칸추론",name:"빈칸 (A)(B)(C) 연결",stem:"다음 글의 빈칸 (A), (B), (C)에 들어갈 말로 알맞게 짝지어진 것은?",kind:"blank3"},
+  {id:"m_seq",lv:"mid",cat:"빈칸추론",name:"주어진 말 다음 배열",stem:"자연스러운 흐름이 되도록 주어진 말 다음에 이어질 (a)~(d)를 바르게 배열한 것은?",kind:"box"},
+  {id:"m_nth",lv:"mid",cat:"서술형",name:"영작 n번째 단어",stem:"다음 우리말과 같은 뜻이 되도록 괄호 안의 단어를 사용하여 영작할 때, 5번째로 오는 단어는?",kind:"box",shuf:true}
 ];
 const T = Object.fromEntries(TYPES.map(t=>[t.id,t]));
 const SHUFFLE_KINDS = new Set(["mc","summary","blank","implication"]);
@@ -1598,6 +1612,7 @@ function psStem(q){
 function stemOf(q){
   const pf=psFlags.get(q);
   if(pf&&pf.shared){ const fixed=psStem(q); if(fixed) return fixed; let st=(STEM_LEVEL[q.type]&&STEM_LEVEL[q.type][q.level])||T[q.type].stem; return st.replace(/다음 글/g,"윗글"); }
+  if(T[q.type].kind==="box"&&q.stem&&hasKo(q.stem)) return String(q.stem).trim();
   let st=(STEM_LEVEL[q.type]&&STEM_LEVEL[q.type][q.level])||T[q.type].stem;
   if(q.lv==="mid"&&T[q.type].kind==="under") st=st.replace("밑줄 친 부분 중,","밑줄 친 ⓐ~ⓔ 중,");
   return st;
@@ -2042,7 +2057,7 @@ function validate(q){
     if(ex.length<min) soft(`해설이 너무 짧습니다. 해설 작성 기준의 구조와 분량(${min}자 이상)으로 보강하세요.`);
     else if(!/【[^】]+】/.test(ex)) soft("해설이 【라벨】 단락 구조를 따르지 않았습니다.");
   }
-  if(["mc","summary","blank","implication"].includes(t.kind)){
+  if(["mc","summary","blank","implication","box"].includes(t.kind)){
     if(!five(q.options)) hard("선택지가 5개가 아닙니다.");
     else{
       const keys=q.options.map(x=>normText(Array.isArray(x)?x.join("|"):x).trim());
@@ -2056,6 +2071,27 @@ function validate(q){
     }
   }
   switch(t.kind){
+    case "box":{
+      const bx=q.box;
+      if(!Array.isArray(bx)||bx.some(x=>typeof x!=="string"||!x.trim())) hard("<보기>(box) 줄이 비어 있거나 형식이 틀렸습니다.");
+      else{
+        const need={m_gram_comb:4,m_match_comb:4,m_match_count:5,m_seq:5,m_nth:2,m_defn_pick:1,m_phrase:0}[t.id];
+        if(need!==undefined&&bx.length!==need) hard(`box는 ${need}줄이어야 합니다(현재 ${bx.length}줄).`);
+      }
+      if(q.stem!=null&&(!hasKo(q.stem)||String(q.stem).length>140)) hard("발문(stem)은 한국어 140자 이내여야 합니다.");
+      if(t.id==="m_match_count"&&five(q.options)&&q.options.map(x=>String(x).trim()).join("|")!=="1개|2개|3개|4개|5개") hard("선택지는 1개~5개 순서여야 합니다.");
+      if(["m_gram_comb","m_match_comb"].includes(t.id)&&five(q.options)&&q.options.some(x=>!/^[ⓐ-ⓓ](\s*,\s*[ⓐ-ⓓ])*$/.test(String(x).trim()))) hard("선택지는 'ⓐ, ⓒ' 형식의 조합이어야 합니다.");
+      if(t.id==="m_seq"&&five(q.options)&&q.options.some(x=>!/^\(a\)\s*-\s*\([a-d]\)\s*-\s*\([a-d]\)\s*-\s*\([a-d]\)$/i.test(String(x).trim().replace(/\s+/g," ").replace(/\(([a-d])\)\s*-\s*/gi,"($1)-").replace(/-\(/g,"-(")))&&q.options.some(x=>(String(x).match(/\([a-d]\)/gi)||[]).length!==4)) hard("배열 선택지는 (a)~(d) 네 개를 모두 쓴 형식이어야 합니다.");
+      if(!["m_defn_pick","m_nth","m_phrase"].includes(t.id)){}
+      break;}
+    case "blank3":{
+      const ps=String(q.passage||"");
+      if(["A","B","C"].some(l=>(ps.match(new RegExp("\\("+l+"\\)","g"))||[]).length!==1)) hard("지문에 (A), (B), (C)가 한 번씩 있어야 합니다.");
+      if(!five(q.options)||q.options.some(o=>!Array.isArray(o)||o.length!==3)) hard("선택지는 (A)(B)(C) 세 칸 짝 5개여야 합니다.");
+      else if(new Set(q.options.map(o=>o.join("|").toLowerCase())).size<5) hard("같은 선택지가 두 번 이상 나옵니다.");
+      if(!ansOK()) hard("정답 번호가 1~5 범위를 벗어났습니다.");
+      if(!(Array.isArray(q.notes)&&q.notes.length===3)) soft("(A)(B)(C) 설명(notes)이 3개가 아닙니다.");
+      break;}
     case "mc":{
       const wantKo = q.lang ? q.lang==="ko" : (t.opt==="ko");
       if(five(q.options)){
@@ -2355,6 +2391,19 @@ const MID_RULES = {
   m_ref:()=>`본문의 대명사·지시어 하나(it, they, this, that, he, she, them 등)를 [[U:..]]로 표시하고 passage에 원문 전체를 넣는다(밑줄 말고는 원문 그대로). answer는 그것이 가리키는 대상을 본문에서 그대로 따온 영어 표현(1~5단어)이다. 가리키는 대상이 하나로 정해지는 곳만 고른다. explanation에는 근거 문장을 적는다.`,
   m_qa:()=>`본문 내용을 묻는 영어 질문 하나를 question에 쓴다(Wh-질문, 5~12단어, 본문 문장에 정답 근거가 있어야 함). answer는 본문 내용에 맞는 완전한 영어 문장(5~12단어, 본문 표현 활용)이고 정답이 하나로 정해지게 질문을 좁힌다. conditions에 '본문의 단어를 사용하여 완전한 문장으로 쓸 것', '주어진 단어 수' 같은 조건 1~2개를 한국어로 쓴다. explanation에는 근거 문장과 채점 포인트.`,
   m_trans:()=>`본문에서 주요 문법·구문이 들어 있는 문장 하나(8~20단어)를 source로 그대로 가져오고, answer에 자연스러운 우리말 해석을 쓴다. explanation에는 채점 포인트(핵심 구문의 해석)를 쓴다.`,
+  m_defn_wrong:()=>`본문에서 중학생 필수 단어 다섯 개를 골라 options에 "단어: 영영풀이" 형식(예: "brave: not afraid of danger")으로 5개를 쓴다. 네 개는 쉬운 영어로 정확히 풀이하고 정확히 한 개만 뜻이 어긋난 풀이로 만든다(반대 뜻·비슷한 다른 단어 뜻). 풀이는 4~10단어, 단어 자체를 풀이에 쓰지 않는다. 본문 문장을 그대로 베끼지 말고 단어만 본문에서 가져온다. 정답은 어긋난 풀이가 있는 번호.`,
+  m_defn_pick:()=>`본문에 나온 단어 하나(명사·동사·형용사)를 골라 box에 쉬운 영어 풀이(5~12단어) 한 줄만 넣는다. options는 그 단어와 철자·의미가 헷갈리는 단어 다섯 개(정답 하나 포함, 모두 영어 단어 하나씩)이고, 정답은 풀이에 해당하는 본문 단어 그대로. 오답은 같은 품사의 비슷한 단어로 한다.`,
+  m_phrase:()=>`본문에 나온 표현(낱말·숙어 2~3단어) 다섯 개를 골라 options에 "영어 표현: 우리말 뜻" 형식으로 5개를 쓴다. 네 개는 본문 문맥에 맞는 올바른 뜻이고 정확히 한 개만 틀린 뜻이다. box는 빈 배열 []로 둔다.`,
+  m_usage:()=>`같은 낱말이 서로 다른 쓰임으로 들어간 영어 문장 다섯 개를 options에 쓴다(예: to부정사의 명사적/부사적 용법, 동명사/현재분사, 접속사 that/지시대명사 that, 현재완료 용법, 형용사/부사 -ly 등 중학교 필수 문법 하나를 주제로 선택). 각 문장에서 비교할 부분을 [[U:..]]로 표시한다. 네 문장은 같은 쓰임, 한 문장만 다른 쓰임. 문장은 본문 어휘 수준(6~14단어)이며 본문 문장을 그대로 베끼지 않는다.`,
+  m_gsent_wrong:()=>`options에 영어 문장 다섯 개를 쓴다(6~14단어, 본문의 소재·어휘를 활용하되 문장은 새로 만든다). 네 개는 문법적으로 완전히 올바르고 정확히 한 개만 중학교 필수 문법(수일치, 시제, 조동사, to부정사/동명사, 비교급, 수동태 등) 오류가 있다. 오류는 한 곳이며 철자 오류가 아닌 문법 오류여야 한다.`,
+  m_gsent_right:()=>`options에 영어 문장 다섯 개를 쓴다(6~14단어, 본문의 소재·어휘를 활용하되 문장은 새로 만든다). 정확히 한 개만 문법적으로 올바르고 나머지 네 개는 서로 다른 중학교 필수 문법 오류를 한 곳씩 담는다.`,
+  m_convert:()=>`options 각 항목에 두 문장을 줄바꿈(\\n)으로 이어 쓴다(예: "He is taller than me.\\nI am shorter than him."). 네 쌍은 의미가 같은 문장 전환(수동태↔능동태, 비교급↔원급, to부정사↔that절, 접속사 전환 등)이고 정확히 한 쌍만 의미가 달라진다. 문장은 본문 소재·어휘를 활용해 새로 만든다.`,
+  m_gram_comb:()=>`box에 영어 문장 네 개를 쓴다(각 6~14단어, 본문 소재 활용). 이 중 올바른 문장은 둘 또는 셋이고 나머지는 중학교 필수 문법 오류를 한 곳씩 담는다. 문제지에는 ⓐ~ⓓ가 자동으로 붙으므로 box에 기호를 쓰지 않는다. options는 "ⓐ, ⓒ" 같은 서로 다른 조합 5개(올바른 것의 정확한 조합이 정답 하나). notes는 ⓐ~ⓓ를 설명하는 5개 대신 선택지별로 "ⓐ(○), ⓒ(×)처럼 판단 결과" 형식으로 쓴다.`,
+  m_match_comb:()=>`box에 본문 내용을 다룬 영어 문장 네 개를 쓴다(각 6~14단어). 둘 또는 셋은 본문과 일치하고 나머지는 사실과 다르게 바꾼다. 문제지에는 ⓐ~ⓓ가 자동으로 붙으므로 box에 기호를 쓰지 않는다. options는 "ⓐ, ⓒ" 같은 서로 다른 조합 5개(일치하는 것의 정확한 조합이 정답 하나). notes는 선택지별로 "ⓐ(○), ⓒ(×)처럼 판단 결과"와 근거를 쓴다.`,
+  m_match_count:()=>`box에 본문 내용을 다룬 영어 문장 다섯 개를 쓴다(각 6~14단어). 일치하는 문장은 1~4개이고 나머지는 본문과 다르게 바꾼다. 기호는 자동으로 붙으니 쓰지 않는다. options는 반드시 ["1개","2개","3개","4개","5개"] 순서 그대로이고, answer는 일치하는 문장 수와 같은 번호다.`,
+  m_blank3:()=>`본문의 핵심 낱말·어구 세 곳(서로 다른 문장)을 passage에서 (A), (B), (C)로 바꿔 쓴다(각각 한 번씩, 나머지 원문은 그대로). options는 [A값,B값,C값] 짝 5개이며 정답 짝은 원문 낱말 그대로, 오답 짝은 (A)(B)(C) 중 한두 곳만 다르게 해 서로 달라야 한다. 오답 낱말도 문법적으로 들어갈 수 있지만 문맥에 어긋나야 한다.`,
+  m_seq:()=>`본문에서 이어지는 네 덩어리(각 한 문장 또는 짧은 두 문장)와 그 앞의 주어진 말 한 덩어리를 가져온다. box 첫 줄은 주어진 말(원문 그대로), 이어서 "(a) ...", "(b) ...", "(c) ...", "(d) ..." 네 줄을 원문 순서와 다르게 섞어 쓴다. options는 "(a)-(c)-(b)-(d)" 같은 서로 다른 배열 5개이며 정답은 원문 순서와 일치하는 배열 하나. 연결어·대명사 단서로 순서가 하나로 정해져야 한다.`,
+  m_nth:()=>`본문에서 문장 하나(7~11단어)를 골라 우리말 뜻을 쓴다. box에는 첫 줄에 우리말 뜻, 둘째 줄에 영어 문장을 단어 단위로 섞어 슬래시로 구분한 목록("a / b / c / ...")을 쓴다. stem은 "다음 우리말과 같은 뜻이 되도록 괄호 안의 단어를 배열할 때, N번째로 오는 단어는?"(N은 3~6) 형식으로 쓰고, options는 그 위치에 올 수 있는 단어를 포함한 서로 다른 단어 5개(정답 하나). 정답은 원문 N번째 단어 그대로.`,
   m_kw:()=>`본문에 나온 낱말 하나(명사·동사·형용사)를 골라, 중학생이 이해할 쉬운 영어 풀이(definition, 5~12단어)를 쓴다. answer는 본문에 나온 그 낱말 그대로(본문 형태)이고, 풀이가 하나의 낱말로만 정해져야 한다. explanation에는 낱말 뜻을 우리말로 적는다.`
 };
 function ruleForMid(t){
@@ -2374,6 +2423,8 @@ function ruleForMid(t){
 function shapeFor(t){return (t.lvl==="mid"?SHAPES[t.kind](t.id).replace(/,"unit":단원 번호/,""):SHAPES[t.kind](t.id)).replace(/^\{"type":"[^"]+"/,`{"type":"${t.id}","level":"${t.level||"하"}"${t.lang?`,"lang":"${t.lang}"`:""}`)}
 function itemLine(t){return `${t.id} [난이도 ${t.level}${t.lang?`, 선택지 ${t.lang==="en"?"영어":"한국어"}`:""}${t.focus?`, 지정 문법: ${t.focus.name}`:""}]`}
 const SHAPES = {
+  box:id=>`{"type":"${id}","stem":"(선택) 문항 발문을 바꿔야 할 때만","box":["<보기>·주어진 말 등 문제지에 표시할 줄들"],"options":["..."×5],"answer":1~5,"answer_text":"정답 선택지 내용 그대로","explanation":"...","notes":["..."×5]}`,
+  blank3:id=>`{"type":"${id}","passage":"빈칸 자리에 (A) (B) (C)를 한 번씩 쓴 글","options":[["A값","B값","C값"]×5],"answer":1~5,"answer_text":"A값 / B값 / C값","explanation":"...","notes":["(A) 설명","(B) 설명","(C) 설명"]}`,
   mc:id=>`{"type":"${id}","options":["..."×5],"answer":1~5,"answer_text":"정답 선택지의 내용을 그대로 복사","explanation":"...","notes":["..."×5]}`,
   summary:id=>`{"type":"summary","summary":"... (A) ... (B) ...","summary_ko":"...","options":[["A어구","B어구"]×5],"answer":1~5,"answer_text":"정답 짝을 'A어구 / B어구' 형태로","explanation":"...","notes":["A 해석 / B 해석"×5]}`,
   blank:id=>`{"type":"${id}","passage":"[[BLANK]]가 들어간 원문","options":["..."×5],"answer":1~5,"answer_text":"정답 선택지의 내용을 그대로 복사","explanation":"...","notes":["..."×5]}`,
@@ -2443,6 +2494,8 @@ function qKeyOf(q){
     case "arrange": case "compose": return strip(q.answer);
     case "form": case "grammar_fix": return _nk((q.answers||[]).join(" | "));
     case "insert": return strip(q.sentence);
+    case "m_defn_wrong": case "m_gsent_wrong": case "m_gsent_right": case "m_usage": case "m_convert": case "m_defn_pick": case "m_phrase": case "m_gram_comb": case "m_match_comb": case "m_match_count": case "m_seq": case "m_nth": return _nk([...(q.box||[]),...(q.options||[]).map(o=>Array.isArray(o)?o.join(" "):o)].join(" ")).slice(0,160);
+    case "m_blank3": return _nk(String(q.passage||"")).slice(0,160);
     case "m_ref": case "m_kw": case "m_trans": case "m_qa": return _nk([q.source,q.question,q.definition,q.answer].filter(Boolean).join(" ")).slice(0,160);
     default: return q.answer_text? strip(q.answer_text) : "";
   }
@@ -2526,8 +2579,24 @@ ${SELF_CHECK}
 ${types.map(t=>shapeFor(t)).join("\n")}`;
 }
 /* ---------------- 해설 작성 기준: 근거 인용 · 오답 함정 · 단계별 풀이 ---------------- */
+const NEW_EXPL={
+  m_defn_wrong:"【정답 풀이】 어긋난 풀이가 어느 단어인지, 그 단어의 실제 뜻과 어떻게 다른지\n【나머지 단어】 나머지 네 단어의 뜻을 한 줄씩\n【오답 함정】 뜻이 비슷해서 헷갈리기 쉬운 선택지가 왜 맞는지",
+  m_defn_pick:"【풀이 해석】 영영풀이를 우리말로 옮기고 핵심 단서 낱말을 짚음\n【정답 단어】 정답 단어의 뜻과 본문에서 쓰인 문장 \"영어 구절\"\n【오답 함정】 철자·뜻이 비슷한 오답 단어의 실제 뜻",
+  m_phrase:"【틀린 뜻】 정답 선택지의 표현이 본문에서 실제로 어떤 뜻인지 \"영어 구절\"과 함께\n【나머지 표현】 나머지 네 표현의 올바른 뜻을 한 줄씩\n【오답 함정】 다의어·숙어라서 헷갈리는 부분",
+  m_usage:"【공통 쓰임】 네 문장에 공통된 문법적 쓰임과 그 근거\n【다른 문장】 정답 문장이 왜 다른 쓰임인지 (품사·역할)\n【오답 함정】 겉모양이 같아서 헷갈리는 이유",
+  m_gsent_wrong:"【문법 포인트】 어떤 규칙이 걸린 문항인지\n【틀린 문장】 정답 문장의 틀린 부분과 바른 형태, 이유\n【나머지 문장】 나머지 네 문장이 맞는 이유를 한 줄씩",
+  m_gsent_right:"【문법 포인트】 어떤 규칙이 걸린 문항인지\n【옳은 문장】 정답 문장이 맞는 이유\n【나머지 문장】 나머지 네 문장의 틀린 부분과 바른 형태를 한 줄씩",
+  m_convert:"【전환 규칙】 어떤 문장 전환인지(규칙 이름)\n【의미가 다른 쌍】 정답 쌍의 두 문장이 어떻게 의미가 달라지는지 우리말로\n【나머지 쌍】 나머지 네 쌍이 같은 의미인 이유",
+  m_gram_comb:"【문법 포인트】 ⓐ~ⓓ가 각각 묻는 규칙\n【ⓐ~ⓓ 판단】 ⓐ(○/×) 이유, ⓑ(○/×) 이유 …를 한 줄씩\n【정답 조합】 올바른 것만 모으면 어떤 조합인지",
+  m_match_comb:"【글의 흐름】 본문 내용을 한두 문장으로\n【ⓐ~ⓓ 판단】 ⓐ(○/×) 근거 \"영어 구절\", ⓑ(○/×) … 한 줄씩\n【정답 조합】 일치하는 것만 모으면 어떤 조합인지",
+  m_match_count:"【글의 흐름】 본문 내용을 한두 문장으로\n【ⓐ~ⓔ 판단】 각 문장이 일치(○)인지 불일치(×)인지 근거 \"영어 구절\"과 함께 한 줄씩\n【개수 세기】 ○의 개수를 세어 정답을 도출",
+  m_blank3:"【글의 흐름】 글의 전개와 (A)(B)(C)가 맡은 역할\n【(A)(B)(C) 근거】 각 빈칸의 단서를 \"영어 구절\"로 인용\n【오답 함정】 한두 칸만 맞는 오답이 왜 틀린지",
+  m_seq:"【주어진 말 단서】 주어진 말이 어디까지 이야기하는지\n【연결 단서】 (a)~(d)를 잇는 대명사·접속사·시간 순서 단서를 \"영어 구절\"로\n【정답 순서】 최종 순서와 오답 배열이 틀린 이유",
+  m_nth:"【문장 구조】 우리말 뜻에 맞는 영어 문장 전체와 주어·동사·목적어 순서\n【어순 풀이】 단어를 차례로 배열한 과정\n【정답 위치】 요구한 번째 단어가 무엇인지"
+};
 function explFor(t){
   const id=t.id, k=t.kind;
+  if(NEW_EXPL[id]) return NEW_EXPL[id];
   if(["purpose","claim","gist","topic","title","m_mood"].includes(id)) return "【글의 흐름】 글이 도입→전개→결론(또는 대조·예시)으로 어떻게 흘러가는지와 핵심 문장이 어디인지\n【정답 근거】 핵심어·주제문을 \"영어 구절\"로 인용하고, 정답이 글 전체를 알맞은 범위로 포괄하는 이유\n【오답 함정】 가장 그럴듯한 오답이 일부만 다루는지(지엽적)·과장하는지(과잉 일반화)·반대인지 밝힘";
   if(["match","mismatch"].includes(id)) return "【글의 흐름】 글의 내용을 한두 문장으로 정리\n【정답 근거】 정답 진술을 본문의 어느 문장과 대조했는지 \"영어 구절\"로 인용하고, 일치하지 않는 문항이면 본문이 실제로 말하는 내용과 어떻게 다른지(반대·바뀐 수치·과잉 추론)\n【오답 확인】 나머지 선택지가 본문 어디에서 확인되는지 핵심만";
   if(["unanswerable","inference"].includes(id)) return "【글의 흐름】 글의 내용 요약\n【정답 근거】 정답 선택지가 왜 본문만으로 판단되거나(추론) 판단되지 않는지(본문에 없음) 근거 구절을 인용해 설명\n【오답 함정】 나머지 선택지가 본문 어느 부분에서 답할 수 있는지(또는 어디까지가 추론의 한계인지)";
@@ -2841,12 +2910,12 @@ function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 function finalize(qs){
   for(const q of qs){
     if(!q.ok) continue; const t=T[q.type];
-    if(t.kind==="multi"||t.kind==="pair3"){
+    if(t.kind==="multi"||t.kind==="pair3"||t.kind==="blank3"){
       const ans=q.answer-1; const idx=shuffleArr([0,1,2,3,4]); const target=pickPos();
       const rest=idx.filter(i=>i!==ans); const perm=[]; let k=0; for(let p=0;p<5;p++) perm[p]= p===target?ans:rest[k++];
       q.options=perm.map(i=>q.options[i]); q.answer=target+1;
       q.explanation=String(q.explanation).replace(/[①②③④⑤]/g,"");
-    } else if(SHUFFLE_KINDS.has(t.kind) && t.cat!=="내용일치"){
+    } else if((SHUFFLE_KINDS.has(t.kind)||(t.kind==="box"&&t.shuf)) && t.cat!=="내용일치"){
       const target=pickPos(), ans=q.answer-1;
       const others=shuffleArr([0,1,2,3,4].filter(i=>i!==ans)); const perm=[];let k=0;
       for(let p=0;p<5;p++) perm[p]= p===target?ans:others[k++];
@@ -2876,10 +2945,11 @@ function marked(raw,abc){
   h=h.replace(/\[\[BLANK\]\]/g,`<span class="blank"></span>`);
   return h.replace(/\n/g,"<br>");
 }
-function optsHTML(opts,ko){return `<ol class="opts ${ko?"ko":"en"}">${opts.map((o,i)=>`<li><span class="cn">${CN[i]}</span><span>${esc(o)}</span></li>`).join("")}</ol>`}
+function ulH(h){return h.replace(/\[\[U:([\s\S]*?)\]\]/g,"<u>$1</u>")}
+function optsHTML(opts,ko){const short=opts.every(o=>String(o).length<=10&&!/\n/.test(String(o)));return `<ol class="opts ${ko?"ko":"en"}${short?" short":""}">${opts.map((o,i)=>`<li><span class="cn">${CN[i]}</span><span>${ulH(esc(o)).replace(/\n/g,"<br>")}</span></li>`).join("")}</ol>`}
 function isKoOpts(q){const t=T[q.type]; if(q.lang) return q.lang==="ko"; return t.opt==="ko"||(t.kind==="mc"&&(q.options||[]).every(hasKo))}
 function qHTML(q,n,opt){
-  const t=T[q.type]; let b=""; const np=!!(opt&&opt.noPass);
+  const t=T[q.type]; let b=""; const np=!!(opt&&opt.noPass)||!!t.np;
   switch(t.kind){
     case "mc": b=`${np?"":`<div class="q-passage">${inline(q.orig)}</div>`}${optsHTML(q.options,isKoOpts(q))}`;break;
     case "blank": case "implication": b=`${np?"":`<div class="q-passage">${marked(q.passage)}</div>`}${optsHTML(q.options,false)}`;break;
@@ -2887,6 +2957,11 @@ function qHTML(q,n,opt){
       const s=esc(q.summary).replace(/\(A\)/,'<span class="sb">(A)</span>').replace(/\(B\)/,'<span class="sb">(B)</span>');
       b=`${np?"":`<div class="q-passage">${inline(q.orig)}</div><div class="q-arrow">↓</div>`}<div class="q-sum">${s}</div>
       <table class="pairs"><tr><th></th><th>(A)</th><th></th><th>(B)</th></tr>${q.options.map((o,i)=>`<tr><td class="c cn">${CN[i]}</td><td>${esc(o[0])}</td><td class="d">……</td><td>${esc(o[1])}</td></tr>`).join("")}</table>`;break;}
+    case "box":{
+      const items=(q.box||[]).map((x,i)=>`<div>${t.lab?`<b>${LB[i]}</b> `:""}${ulH(inline(x))}</div>`).join("");
+      b=`${t.pass&&!np?`<div class="q-passage">${inline(q.orig)}</div>`:""}${items?`<div class="q-box">${t.boxTitle?`<div class="bt">&lt;보기&gt;</div>`:""}${items}</div>`:""}${optsHTML(q.options,false)}`;break;}
+    case "blank3":
+      b=`<div class="q-passage">${esc(tidyBreaks(q.passage)).replace(/\((A|B|C)\)/g,'<span class="b3"><b>($1)</b></span>').replace(/\n/g,"<br>")}</div><table class="pairs p3t"><tr><th></th><th>(A)</th><th>(B)</th><th>(C)</th></tr>${q.options.map((o,i)=>`<tr><td class="c cn">${CN[i]}</td>${o.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table>`;break;
     case "refmc": case "multi":
       b=`<div class="q-passage">${marked(q.passage,true)}</div>`+(t.kind==="multi"?optsHTML(q.options,false):`<div class="ogrid abc">${LB.map((l,i)=>`<span><span class="cn">${CN[i]}</span> ${l}</span>`).join("")}</div>`);break;
     case "pair3":
@@ -2947,7 +3022,7 @@ function aHTML(q,n){
     body=`<ul class="a-fix">${["a","b","c"].map((l,i)=>`<li>(${l}) ${esc(markerText(q.passage,l))} → <b>${esc((q.answers||[])[i]||"")}</b>${q.notes&&q.notes[i]?` <span class="sub">${skyTag(esc(q.notes[i]))}</span>`:""}</li>`).join("")}</ul>`+body;
   } else if(t.kind==="short"){
     body=`<ul class="a-fix"><li><b>${esc(q.answer||"")}</b></li></ul>${q.question?`<p class="sub">질문: ${esc(q.question)}</p>`:""}${q.definition?`<p class="sub">영영풀이: ${esc(q.definition)}</p>`:""}${q.source?`<p class="sub">${esc(q.source)}</p>`:""}`+body;
-  } else if(t.kind==="pair3"){
+  } else if(t.kind==="pair3"||t.kind==="blank3"){
     body=`<ul class="a-fix"><li>${["A","B","C"].map((l,i)=>`(${l}) <b>${esc(((q.options||[])[q.answer-1]||[])[i]||"")}</b>`).join("   ")}</li></ul>`+body+(Array.isArray(q.notes)&&q.notes.length===3?`<ol class="a-notes">${q.notes.map((x,i)=>`<li><span class="cn">${"ABC"[i]}</span><span>${esc(x)}</span></li>`).join("")}</ol>`:"");
   } else if(t.kind==="multi"&&Array.isArray(q.notes)&&q.notes.length===5){
     const hit=new Set(String((q.options||[])[q.answer-1]||"").match(/[ⓐ-ⓔ]/g)||[]);
