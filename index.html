@@ -564,6 +564,7 @@ body{background:radial-gradient(1100px 380px at 85% -120px,color-mix(in srgb,var
 .q-stem b{margin-right:.6mm}
 .mixrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5e7eb}.mixrow b{min-width:84px}.mixrow input{width:64px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.mixrow{flex-wrap:wrap}.mixrow small{color:#667085;flex-basis:100%;line-height:1.4}.mixsum{margin-top:12px;padding:10px 12px;background:#eef3ff;border-radius:8px;font-size:13px}
 .pg-brand span.rno{display:inline-block;margin-left:3mm;padding:.3mm 3mm;border:.45mm solid #1E4BD2;border-radius:1mm;color:#1E4BD2;font-size:12pt;font-weight:800;letter-spacing:0}.mixkw{padding:9px 0;border-top:1px solid #e5e7eb}.mixkw small{display:block;color:#667085;margin:3px 0 6px;line-height:1.4}.mixkw textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;resize:vertical}
+.ps-pass{margin-bottom:3.5mm}
 .q-box{border:.3mm solid #444;padding:2.4mm 3.2mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.7}.q-box .bt{text-align:center;font-weight:700;margin-bottom:1.2mm}.q-box>div+div{margin-top:.6mm}.b3{display:inline-block;min-width:16mm;border-bottom:.3mm solid #222;text-align:center}.b3 b{font-size:.9em}.opts.short{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 3mm}
 .q-given{border:.3mm solid #444;padding:2.4mm 3mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.6;text-align:justify;hyphens:auto}
 .q-passage{font-family:'Source Serif 4',serif;font-size:10.1pt;line-height:1.66;text-align:justify;hyphens:auto;word-break:normal;overflow-wrap:break-word}
@@ -3052,7 +3053,8 @@ function orderedQs(){
   const lv=q=>q.level==="상"?1:0;
   const midSet=qs.length>0&&qs.every(q=>q.lv==="mid");
   if(midSet&&(state.sort==="cycle"||state.sort==="cyclerand")){
-    return [...qs].sort((a,b)=>((a.round||0)-(b.round||0))||(grpOf(a)-grpOf(b))||(ci(a)-ci(b))||(ti(a.type)-ti(b.type))||(lv(a)-lv(b))||(pn(a)-pn(b)));
+    const byP=(a,b)=>{ const g=grpOf(a); if(g!==0&&g!==3) return 0; return (pn(a)-pn(b))||String(a.src.no).localeCompare(String(b.src.no),undefined,{numeric:true})||String(a.orig||"").localeCompare(String(b.orig||"")); };
+    return [...qs].sort((a,b)=>((a.round||0)-(b.round||0))||(grpOf(a)-grpOf(b))||byP(a,b)||(ci(a)-ci(b))||(ti(a.type)-ti(b.type))||(lv(a)-lv(b))||(pn(a)-pn(b)));
   }
   if(state.sort==="cycle"||state.sort==="cyclerand"){
     // 1세트: 지문마다 한 문항씩 순서대로 → 2세트: 다시 처음 지문부터. 같은 지문의 문항이 이웃하지 않는다.
@@ -3103,13 +3105,30 @@ function paginate(blocks,kind,popt,rno){
   const s=state.set, academy=state.academy.trim();
   return pages.map((p,i)=>`<div class="page${popt?" "+popt.cls:""}"><div class="pg-head"><div class="pg-brand"><b>${popt?popt.brand:s.level==="mid"?"중등 변형문제":"변형문제"}</b>${rno?`<span class="rno">제 ${rno}회 · ${tierName(rno)}</span>`:""}${kind==="a"?"<span>정답 및 해설</span>":""}${!popt&&state.version!=="all"?`<span class="lv">${state.version} 버전</span>`:""}</div><div class="pg-src">${esc(s.title)}${academy?`<i>|</i>${esc(academy)}`:""}</div></div><div class="pg-body"><div class="col">${p.cols[0].join("")}</div><div class="col">${p.cols[1].join("")}</div></div><div class="pg-foot"><span>${esc(p.cat||"")}</span><span class="cp">${academy?esc(academy)+" 수업용 자료입니다. 무단 배포를 금합니다.":"수업용 자료입니다. 무단 배포를 금합니다."}</span><span>${i+1}</span></div></div>`);
 }
+function midRoundBlocks(l){
+  const key=q=>String(q.orig||"").replace(/\s+/g," ").trim().slice(0,240);
+  const plain=q=>{const t=T[q.type]; return (t.kind==="mc"&&!t.np)||t.kind==="summary"||(t.kind==="box"&&t.pass)};
+  const out=[]; let i=0;
+  while(i<l.length){
+    let j=i; const g0=grpOf(l[i].q);
+    if(g0===0||g0===3){ while(j+1<l.length&&grpOf(l[j+1].q)===g0&&key(l[j+1].q)===key(l[i].q)) j++; }
+    const grp=l.slice(i,j+1), pl=grp.filter(x=>plain(x.q));
+    if(pl.length>=2){
+      const cat=T[grp[0].q.type].cat, a=pl[0].n, b=pl[pl.length-1].n;
+      out.push({cat,html:`<div class="ps-pass"><div class="ps-i"><b>[${a}~${b}]</b> 다음 글을 읽고 물음에 답하시오.</div><div class="q-passage">${inline(grp[0].q.orig)}</div></div>`});
+      grp.forEach(x=>out.push({cat:T[x.q.type].cat,html:qHTML(x.q,x.n,{noPass:plain(x.q)})}));
+    } else grp.forEach(x=>out.push({cat:T[x.q.type].cat,html:qHTML(x.q,x.n)}));
+    i=j+1;
+  }
+  return out;
+}
 function buildPages(kind){
   const all=orderedQs();
-  if(all.length&&all.every(q=>q.round)&&new Set(all.map(q=>q.round)).size>1){
+  if(all.length&&all.every(q=>q.round)){ const multiR=new Set(all.map(q=>q.round)).size>1;
     return [...new Set(all.map(q=>q.round))].sort((a,b)=>a-b).flatMap(r=>{
       const l=all.filter(q=>q.round===r).map((q,i)=>({q,n:i+1}));
-      return kind==="q"?paginate(l.map(x=>({cat:T[x.q.type].cat,html:qHTML(x.q,x.n)})),"q",undefined,r)
-        :paginate([...keyHTML(l),...l.map(x=>({cat:"정답 및 해설",html:aHTML(x.q,x.n)}))],"a",undefined,r);
+      return kind==="q"?paginate(midRoundBlocks(l),"q",undefined,multiR?r:undefined)
+        :paginate([...keyHTML(l),...l.map(x=>({cat:"정답 및 해설",html:aHTML(x.q,x.n)}))],"a",undefined,multiR?r:undefined);
     });
   }
   const list=all.map((q,i)=>({q,n:i+1}));
