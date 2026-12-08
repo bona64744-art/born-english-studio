@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Born English Class Material Studio</title>
+<meta name="claude:search" content="A study-material workbench for an English academy. Paste reading passages and it builds exam-style question sheets, answer keys, passage analyses and class handouts for middle and high school students. Print-ready A4 pages with a clean blue and burgundy look. Also called a worksheet generator or question-bank maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@300;400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -565,6 +566,14 @@ body{background:radial-gradient(1100px 380px at 85% -120px,color-mix(in srgb,var
 .mixrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5e7eb}.mixrow b{min-width:84px}.mixrow input{width:64px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.mixrow{flex-wrap:wrap}.mixrow small{color:#667085;flex-basis:100%;line-height:1.4}.mixsum{margin-top:12px;padding:10px 12px;background:#eef3ff;border-radius:8px;font-size:13px}
 .pg-brand span.rno{display:inline-block;margin-left:3mm;padding:.3mm 3mm;border:.45mm solid #1E4BD2;border-radius:1mm;color:#1E4BD2;font-size:12pt;font-weight:800;letter-spacing:0}.mixkw{padding:9px 0;border-top:1px solid #e5e7eb}.mixkw small{display:block;color:#667085;margin:3px 0 6px;line-height:1.4}.mixkw textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;resize:vertical}
 .ps-pass{margin-bottom:3.5mm}
+.gr-gridwrap{overflow-x:auto;margin-top:12px;border:1px solid #e5e7eb;border-radius:8px}.gr-tbl{border-collapse:collapse;font-size:12px;min-width:100%}.gr-tbl th,.gr-tbl td{border-bottom:1px solid #eef0f4;padding:3px 4px;text-align:center}.gr-tbl th{background:#f6f7fb;font-weight:600;position:sticky;top:0}.gr-tbl th.w{color:#7b2335}.gr-tbl .nm{text-align:left;min-width:120px;position:sticky;left:0;background:#fff}.gr-tbl .nm input{width:110px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:5px;font:inherit}.gr-tbl .nm small{display:block;color:#98a2b3;font-size:10px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr-tbl td input{width:28px;padding:3px 2px;text-align:center;border:1px solid #e0e4ec;border-radius:4px;font:inherit}.gr-tbl td input.wr{width:96px;text-align:left}.gr-tbl td.uc input{background:#fff4d6;border-color:#f0b429}.gr-fmt{font-size:12px;line-height:1.6;color:#555;background:#f4f6fb;border-radius:8px;padding:8px 12px;margin-top:10px}.gr-fmt code{background:#e8ecf5;padding:1px 5px;border-radius:4px;font-size:11.5px}
+.gr-score{display:flex;align-items:baseline;gap:1mm;color:#7b2335}.gr-score b{font-size:30pt;line-height:1}.gr-score span{font-size:11pt;font-weight:700}
+.gr-two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.gr-two h4{margin:0 0 1.5mm;font-size:9pt;color:#555}.gr-bar{display:grid;grid-template-columns:30mm 1fr 24mm;gap:2mm;align-items:center;font-size:8.6pt;margin:1.1mm 0}.gr-bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr-bt{height:3mm;background:#eceff5;border-radius:1.5mm;overflow:hidden}.gr-bt i{display:block;height:100%;border-radius:1.5mm}.gr-bt i.hi{background:#2e9e6b}.gr-bt i.mid{background:#e0a21a}.gr-bt i.lo{background:#d4503f}.gr-bv{text-align:right;color:#444}
+.gr-grid{display:flex;flex-wrap:wrap;gap:1.2mm}.gr-cell{width:15.2mm;border:.3mm solid #d9dde7;border-radius:1.2mm;text-align:center;padding:.8mm 0;line-height:1.25}.gr-cell em{display:block;font-style:normal;font-size:7.4pt;color:#667085}.gr-cell b{display:block;font-size:11pt}.gr-cell small{display:block;font-size:7.2pt;color:#667085}.gr-cell.ok b{color:#2e9e6b}.gr-cell.bad{background:#fff3f1;border-color:#efc2bb}.gr-cell.bad b{color:#d4503f}.gr-cell.half{background:#fff8e6;border-color:#f0d58a}.gr-cell.half b{color:#c98a0a}.gr-legend{font-size:7.8pt;color:#667085;margin-top:1.5mm}
+.gr-sum{font-size:10pt;line-height:1.75;background:#f7f8fc;border-left:1mm solid #7b2335;padding:3mm 4mm;border-radius:1mm;margin-bottom:3mm}.gr-box{border:.3mm solid #dfe3ec;border-radius:1.5mm;padding:2.6mm 3.6mm;margin-bottom:2.6mm;font-size:9.4pt;line-height:1.7}.gr-box h4{margin:0 0 1mm;font-size:9.6pt}.gr-box p{margin:0 0 1mm}.gr-box ul,.gr-box ol{margin:0;padding-left:5mm}.gr-box.good{border-color:#bfe3d0;background:#f3fbf7}.gr-box.weak{border-color:#f0cfc9;background:#fff8f6}.gr-box.gplan{border-color:#c9d3f0;background:#f5f7ff}.gr-box .adv{color:#444}.gr-msg{text-align:center;font-size:10pt;color:#7b2335;font-weight:600;padding:2mm 0}
+.gr-q{border:.3mm solid #e1e4ec;border-left:1.2mm solid #d4503f;border-radius:1.5mm;padding:2.6mm 3.6mm;margin-bottom:3mm;font-size:9.2pt;line-height:1.65}.gr-q.half{border-left-color:#e0a21a}.gr-qh{display:flex;gap:2mm;align-items:center;flex-wrap:wrap;margin-bottom:1.2mm}.gr-qh b{font-size:11pt}.gr-tag{font-size:7.6pt;background:#eef0f6;border-radius:1mm;padding:.3mm 1.6mm;color:#555}.gr-res{margin-left:auto;font-size:8pt;font-weight:700;color:#d4503f}.gr-q.half .gr-res{color:#c98a0a}.gr-stem{font-weight:600;margin-bottom:1.4mm}.gr-ans{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:1.4mm}.gr-ans div{background:#f6f7fb;border-radius:1mm;padding:1.4mm 2.2mm;font-family:"Source Serif 4",Georgia,serif;font-size:9pt}.gr-ans em{display:block;font-style:normal;font-family:inherit;font-size:7.4pt;color:#7b2335;font-weight:700;margin-bottom:.4mm}.gr-row{margin:1mm 0}.gr-row b,.gr-expl>b{display:inline-block;font-size:8pt;color:#fff;background:#7b2335;border-radius:1mm;padding:0 1.6mm;margin-right:1.6mm}.gr-row.why b{background:#d4503f}.gr-row.how b{background:#2e9e6b}.gr-expl{margin-top:1.4mm;padding-top:1.2mm;border-top:.25mm dashed #cfd4df}.gr-expl>div{margin-top:.8mm;font-size:8.8pt;color:#333}.gr-lb{color:#7b2335}
+.gr-ct{width:100%;border-collapse:collapse;font-size:9pt}.gr-ct th,.gr-ct td{border-bottom:.25mm solid #e1e4ec;padding:1.2mm 2mm;text-align:left}.gr-ct th{background:#f4f6fb;font-size:8.4pt}
+
 .q-box{border:.3mm solid #444;padding:2.4mm 3.2mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.7}.q-box .bt{text-align:center;font-weight:700;margin-bottom:1.2mm}.q-box>div+div{margin-top:.6mm}.b3{display:inline-block;min-width:16mm;border-bottom:.3mm solid #222;text-align:center}.b3 b{font-size:.9em}.opts.short{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 3mm}
 .q-given{border:.3mm solid #444;padding:2.4mm 3mm;margin-bottom:3mm;font-family:'Source Serif 4',serif;font-size:10pt;line-height:1.6;text-align:justify;hyphens:auto}
 .q-passage{font-family:'Source Serif 4',serif;font-size:10.1pt;line-height:1.66;text-align:justify;hyphens:auto;word-break:normal;overflow-wrap:break-word}
@@ -3594,7 +3603,7 @@ function renderRunState(){
   renderTally();
 }
 function assembleSet(){
-  const qs=state.units.flatMap(u=>(u.questions||[]).map(q=>{ if(u.round) q.round=u.round; return q; }));
+  const qs=state.units.flatMap(u=>(u.questions||[]).map(q=>{ if(u.round) q.round=u.round; if(u.mt){ q.mtSet=u.mt.set; q.mtPos=u.mt.pos; } return q; }));
   state.set={...state.set,questions:qs,demo:false};
   LS.set("jp-set",state.set);
   if((state.view==="gen"&&state.sub.gen==="result")||(state.view==="ps"&&state.sub.ps==="result")||(state.view==="mt"&&state.sub.mt==="result")) renderSheets();
@@ -9777,6 +9786,374 @@ function viewCr(){
 
 /* CR_BLOCK_END */
 
+/* ================= 채점 · 피드백 (학생 답안 파일 → 자동 채점 + 상세 피드백) ================= */
+const grUid=()=>Math.random().toString(36).slice(2,8);
+state.gr={matId:"",sheet:"",rows:[{id:grUid(),name:"",ans:{}}],text:"",useAi:true,fb:true,show:"all",busy:"",run:{running:false,done:0,total:0,ctl:null}};
+state.grResult=LS.get("bj-gr-last",null);
+state.sub.gr="new";
+const GR_CIRC={"①":"1","②":"2","③":"3","④":"4","⑤":"5","❶":"1","❷":"2","❸":"3","❹":"4","❺":"5"};
+const grMats=()=>state.materials.filter(m=>m.kind==="variant"&&!psMat(m)&&m.data&&(m.data.questions||[]).length).sort((a,b)=>b.created-a.created);
+const _grC={};
+function grSheets(m){
+  const k=m.id+"|"+(m.updated||0); if(_grC[k]) return _grC[k];
+  const set=unpackSet(m.data); const qs=(set.questions||[]).filter(q=>q.ok&&T[q.type]); const keys=[];
+  const rs=[...new Set(qs.map(q=>q.round).filter(Boolean))].sort((a,b)=>a-b);
+  const ms=[...new Set(qs.map(q=>q.mtSet).filter(Boolean))].sort((a,b)=>a-b);
+  rs.forEach(r=>keys.push({key:"r"+r,label:`제 ${r}회`}));
+  if(!rs.length) ms.forEach(r=>keys.push({key:"m"+r,label:`모의고사 ${r}회`}));
+  if(!keys.length) keys.push({key:"all",label:"전체 문항"});
+  return (_grC[k]={keys,count:qs.length});
+}
+function grSheetQs(m,key){
+  const p0=state.set,v0=state.version,s0=state.sort;
+  try{
+    state.set=unpackSet(m.data); state.version="all"; state.sort="cycle";
+    let list=orderedQs();
+    if(key.startsWith("r")) list=list.filter(q=>q.round===+key.slice(1));
+    else if(key.startsWith("m")) list=list.filter(q=>q.mtSet===+key.slice(1)).sort((a,b)=>(a.mtPos||0)-(b.mtPos||0));
+    return list;
+  } finally { state.set=p0; state.version=v0; state.sort=s0; }
+}
+function grOptText(q,i){
+  const o=q.options&&q.options[i];
+  if(Array.isArray(o)) return o.join(" · ");
+  if(o!=null) return String(o);
+  const t=T[q.type];
+  if(t.kind==="order") return `(${ORDER_OPTS[i][0]})-(${ORDER_OPTS[i][1]})-(${ORDER_OPTS[i][2]})`;
+  if(t.kind==="refmc"||(t.kind==="under"&&typeof useAbc==="function"&&useAbc(q))) return LB[i];
+  return CN[i];
+}
+function grInfos(list){
+  return list.map((q,i)=>{ const t=T[q.type]; const write=WRITE_KINDS.has(t.kind); const n=i+1;
+    return {n,id:q.type,cat:t.cat,name:t.name,level:q.level||"",write,stem:stemOf(q),
+      ans:write?String(writeAnswer(q)||""):q.answer,
+      ansText:write?String(writeAnswer(q)||""):grOptText(q,q.answer-1),
+      opts:write?null:[0,1,2,3,4].map(i=>grOptText(q,i).slice(0,160)),
+      notes:(q.notes||[]).map(x=>String(x||"").slice(0,200)),
+      expl:String(q.explanation||"").slice(0,900),ev:String(q.evidence||"").slice(0,240),
+      cond:(q.conditions||[]).join(" / ").slice(0,300),given:String(q.question||q.source||q.definition||q.ko||"").slice(0,300)}; });
+}
+function grCur(){
+  const G=state.gr; const m=state.materials.find(x=>x.id===G.matId); if(!m) return null;
+  const info=grSheets(m); if(!G.sheet||!info.keys.some(k=>k.key===G.sheet)) G.sheet=info.keys[0].key;
+  return {m,info,list:grSheetQs(m,G.sheet)};
+}
+function grNorm(v,write){
+  let s=String(v==null?"":v).trim().replace(/[①-⑤❶-❺]/g,c=>GR_CIRC[c]);
+  if(write) return s;
+  const m=/^\(?\s*([1-5])\s*\)?\s*(번)?\.?$/.exec(s)||/^([1-5])\D.*$/.exec(s); return m?m[1]:(/^[-–xX×]?$/.test(s)?"":s);
+}
+function grCells(line){ const d=line.includes("\t")?"\t":line.includes(",")?",":line.includes(";")?";":null; return d?line.split(d).map(x=>x.trim().replace(/^"|"$/g,"")):[line.trim()]; }
+function grParse(text,nq,fname){
+  const lines=String(text||"").replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean);
+  if(!lines.length) return [];
+  const rows=lines.map(grCells);
+  const isNo=c=>/^\d{1,3}\s*번?$/.test(String(c).trim()), noOf=c=>parseInt(String(c),10);
+  const long=rows.filter(r=>r.length===3&&!isNo(r[0])&&isNo(r[1]));
+  if(long.length>=Math.max(2,rows.length*0.6)){ const m=new Map(); long.forEach(r=>{ if(!m.has(r[0])) m.set(r[0],{}); m.get(r[0])[noOf(r[1])]=r.slice(2).join(", "); }); return [...m].map(([name,ans])=>({name,ans})); }
+  const hi=rows.findIndex(r=>r.length>=3&&r.slice(1).filter(isNo).length>=Math.max(3,(r.length-1)*0.8));
+  if(hi>=0){ const h=rows[hi]; return rows.slice(hi+1).filter(r=>r.length>=2&&r[0]).map(r=>{ const ans={}; h.forEach((c,i)=>{ if(i>0&&isNo(c)&&r[i]!=null) ans[noOf(c)]=r[i]; }); return {name:r[0],ans}; }); }
+  const one=lines.map(l=>{ const m=/^(.{1,20}?)\s*[:：]\s*([1-5①-⑤][1-5①-⑤ ,]*)$/.exec(l); if(!m) return null; const d=m[2].replace(/[①-⑤]/g,c=>GR_CIRC[c]).split(/[\s,]+/).filter(Boolean); const a={}; d.forEach((x,i)=>a[i+1]=x); return {name:m[1].trim(),ans:a}; }).filter(Boolean);
+  if(one.length>=1&&one.length>=lines.length*0.6) return one;
+  const wide=rows.filter(r=>r.length>=Math.min(4,Math.max(3,Math.round(nq*0.5))));
+  if(wide.length>=Math.max(1,rows.length*0.6)) return wide.map(r=>{ const ans={}; r.slice(1).forEach((c,i)=>{ans[i+1]=c}); return {name:r[0],ans}; });
+  const ans={}; let ok=0;
+  lines.forEach(l=>{ const m=/^(\d{1,3})\s*(?:번)?\s*[.)\-:,\s]\s*(.+)$/.exec(l); if(m){ ans[+m[1]]=m[2].trim(); ok++; } });
+  if(ok>=2) return [{name:(fname||"").replace(/\.[^.]+$/,""),ans}];
+  return [];
+}
+let _xlsxP=null;
+function grLoadXlsx(){
+  if(window.XLSX) return Promise.resolve(window.XLSX);
+  return _xlsxP||(_xlsxP=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload=()=>res(window.XLSX); s.onerror=()=>{_xlsxP=null;rej(new Error("xlsx"))}; document.head.appendChild(s); }));
+}
+function grAddRows(list,src){
+  const G=state.gr; let added=0;
+  list.forEach(x=>{ const name=String(x.name||"").trim()||`학생 ${G.rows.length+1}`; const ans={}; Object.entries(x.ans||{}).forEach(([k,v])=>{ if(String(v).trim()!=="") ans[+k]=String(v).trim(); });
+    if(!Object.keys(ans).length) return;
+    const ex=G.rows.find(r=>r.name.trim()===name);
+    if(ex) Object.assign(ex.ans,ans); else { const blank=G.rows.length===1&&!G.rows[0].name&&!Object.keys(G.rows[0].ans).length; const row={id:grUid(),name,ans,src:src||"",unclear:x.unclear||[]}; if(blank) G.rows[0]=row; else G.rows.push(row); }
+    added++; });
+  return added;
+}
+async function grReadFiles(files){
+  const cur=grCur(); if(!cur){toast("먼저 채점할 시험지를 고르세요.");return}
+  const infos=grInfos(cur.list), G=state.gr; let total=0;
+  for(const f of files){
+    try{
+      const nm=f.name||"", low=nm.toLowerCase();
+      if(/\.(xlsx|xls)$/.test(low)){ const X=await grLoadXlsx(); const wb=X.read(await f.arrayBuffer(),{type:"array"}); let n=0; wb.SheetNames.forEach(sn=>{ n+=grAddRows(grParse(X.utils.sheet_to_csv(wb.Sheets[sn]),infos.length,sn),nm); }); total+=n; if(!n) toast(`${nm}: 답안을 읽지 못했습니다. 형식 안내를 확인해 주세요.`); }
+      else if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif)$/.test(low)){
+        if(!sample){toast("사진 읽기는 이 페이지를 Claude 안에서 열었을 때만 쓸 수 있습니다.");continue}
+        const caps=await sample.limits().catch(()=>null); if(!caps||!caps.images){toast("이 화면에서는 사진을 읽을 수 없습니다. CSV·엑셀·붙여넣기를 쓰세요.");continue}
+        G.busy=`${nm} 읽는 중…`; renderGrBusy();
+        const wr=infos.filter(x=>x.write).map(x=>x.n);
+        const r=await sample.json(`이 사진은 학생이 푼 시험지 또는 답안지입니다. 학생 이름이 적혀 있으면 읽고, 문항 번호 1~${infos.length} 각각의 답을 읽으세요.
+- 객관식은 학생이 표시한 선택지 번호(1~5, ①~⑤)를 숫자로 씁니다. 표시가 없거나 두 개 이상이면 빈 문자열입니다.
+- 서술형 번호(${wr.length?wr.join(", "):"없음"})는 학생이 쓴 글자를 그대로 옮깁니다. 읽을 수 없으면 빈 문자열입니다.
+- 확실하지 않은 번호는 unclear 배열에 넣습니다. 짐작해서 채우지 않습니다.
+다음 JSON만 답하세요: {"name":"","answers":{"1":"3","2":"1"},"unclear":[4]}`,{images:f,modelTier:"default",cache:false});
+        const n=grAddRows([{name:(r&&r.name)||nm.replace(/\.[^.]+$/,""),ans:(r&&r.answers)||{},unclear:(r&&r.unclear)||[]}],nm); total+=n; if(!n) toast(`${nm}: 사진에서 답을 읽지 못했습니다.`);
+      } else { const txt=await f.text(); const n=grAddRows(grParse(txt,infos.length,nm),nm); total+=n; if(!n) toast(`${nm}: 답안을 읽지 못했습니다. 형식 안내를 확인해 주세요.`); }
+    }catch(e){ toast(`${f.name}: 읽는 중 오류가 났습니다.`); }
+  }
+  G.busy=""; if(total) toast(`학생 ${total}명의 답안을 불러왔습니다. 아래 표에서 확인하고 고칠 수 있습니다.`);
+  renderView();
+}
+function renderGrBusy(){ const el=$("#gr-busy"); if(el) el.textContent=state.gr.busy; }
+function grTemplate(){
+  const cur=grCur(); if(!cur) return "";
+  const n=cur.list.length; const head=["이름",...Array.from({length:n},(_,i)=>i+1)].join(",");
+  return head+"\n홍길동,"+Array.from({length:n},(_,i)=>i%5+1).join(",")+"\n";
+}
+function grTally(){
+  const G=state.gr; const cur=grCur(); const el=$("#gr-tally"); if(!el) return;
+  const rows=G.rows.filter(r=>Object.keys(r.ans).length);
+  el.innerHTML=cur?`시험지 <b>${cur.list.length}</b>문항 · 학생 <b>${rows.length}</b>명${rows.length?` <span style="color:var(--violet)">(학생 한 명에 약 1~2분)</span>`:""}`:"채점할 시험지를 고르세요.";
+  const b=$("#gr-run"); if(b) b.disabled=!cur||!rows.length||G.run.running||(sampleChecked&&!sample&&G.useAi);
+}
+function viewGr(){
+  const G=state.gr;
+  const head=`<div class="phead"><div><h1>채점 · 피드백</h1><p>학생이 푼 답안을 <b>파일(CSV·엑셀·사진)이나 붙여넣기</b>로 받아 자동으로 채점하고, 학생마다 <b>종합 피드백 · 영역별 분석 · 오답마다 상세 풀이와 학습 계획</b>을 만들어 줍니다. 만든 변형문제 자료를 기준으로 채점합니다.</p></div></div>`;
+  if(state.sub.gr==="result"){
+    const R=state.grResult; const docs=(R&&R.docs)||[];
+    return head+`<div class="rbar"><span class="rinfo" id="gr-prog" style="margin:0">${R?`${esc(R.sheetLabel||"")} · 학생 ${docs.length}명`:""}</span><span class="spacer"></span>
+      <select class="inp" id="gr-show" style="max-width:220px"><option value="all">전체 보기 (반 요약 + 모든 학생)</option>${docs.map((d,i)=>`<option value="${i}"${String(G.show)===String(i)?" selected":""}>${esc(d.name)} · ${d.pct}점</option>`).join("")}</select>
+      <button class="btn" type="button" id="gr-new">새 채점</button><button class="btn" type="button" id="gr-print">리포트 인쇄</button>${downloads?`<button class="btn" type="button" id="gr-save">파일로 저장</button>`:""}</div><div class="sheets" id="gr-sheets"></div>`;
+  }
+  const mats=grMats(); const cur=grCur(); const info=cur&&cur.info;
+  const nObj=cur?cur.list.filter(q=>!WRITE_KINDS.has(T[q.type].kind)).length:0;
+  const infos=cur?grInfos(cur.list):[];
+  const grid=G.rows.length?`<div class="gr-gridwrap"><table class="gr-tbl"><thead><tr><th class="nm">학생</th>${infos.map(x=>`<th title="${esc(x.name)}"${x.write?' class="w"':""}>${x.n}</th>`).join("")}<th></th></tr></thead><tbody>${G.rows.map((r,ri)=>`<tr><td class="nm"><input data-grn="${r.id}" value="${esc(r.name)}" placeholder="이름">${r.src?`<small>${esc(r.src)}</small>`:""}</td>${infos.map(x=>`<td${(r.unclear||[]).includes(x.n)?' class="uc"':""}><input data-grc="${r.id}:${x.n}" value="${esc(r.ans[x.n]||"")}" class="${x.write?"wr":"ob"}" inputmode="${x.write?"text":"numeric"}"></td>`).join("")}<td><button class="link danger" type="button" data-grdel="${r.id}">삭제</button></td></tr>`).join("")}</tbody></table></div>`:"";
+  return head+`<div class="gen-right" style="max-width:1100px">
+    <section class="card"><h3>채점할 시험지</h3>
+      ${mats.length?`<div class="row" style="gap:10px;flex-wrap:wrap"><label class="field" style="flex:2;min-width:240px"><span>변형문제 자료</span><select data-gr="mat"><option value="">선택하세요</option>${mats.map(m=>`<option value="${m.id}"${G.matId===m.id?" selected":""}>${esc(m.title)} (${(m.data.questions||[]).length}문항)</option>`).join("")}</select></label>
+      ${info&&info.keys.length>1?`<label class="field" style="flex:1;min-width:160px"><span>회차</span><select data-gr="sheet">${info.keys.map(k=>`<option value="${k.key}"${G.sheet===k.key?" selected":""}>${esc(k.label)}</option>`).join("")}</select></label>`:""}</div>
+      ${cur?`<p class="hint">이 시험지는 <b>${cur.list.length}문항</b>(객관식 ${nObj} · 서술형 ${cur.list.length-nObj})입니다. 문항 번호는 문제지에 인쇄된 번호와 같습니다.</p>`:""}`
+      :`<div class="empty" style="margin:16px auto"><h3>채점할 변형문제가 아직 없습니다</h3><p>변형문제를 먼저 만들면 여기서 고를 수 있습니다.</p></div>`}</section>
+    <section class="card"><h3>학생 답안 받기</h3>
+      <p class="hint">아래 중 편한 방법으로 넣으세요. 넣은 뒤 표에서 눈으로 확인하고 고칠 수 있습니다.</p>
+      <label class="pdrop"><input type="file" accept=".csv,.txt,.tsv,.xlsx,.xls,image/*" multiple data-grfile="1"${cur?"":" disabled"}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+        <span><b>답안 파일을 여기에 놓거나 눌러서 선택</b><small>CSV · 엑셀 · 텍스트 · 답안지 사진(JPG·PNG). 여러 개를 한꺼번에 올릴 수 있습니다.</small></span></label>
+      <div class="gr-fmt"><b>파일 형식</b> 한 줄에 학생 한 명: <code>이름, 1번 답, 2번 답, …</code> (첫 줄에 번호 머리글이 있어도 됩니다). 객관식은 1~5 또는 ①~⑤, 서술형은 쓴 글자 그대로. 학생이 한 명이면 <code>1 ③</code> 같은 줄도 됩니다. ${cur?`<button class="link" type="button" id="gr-tpl">양식 복사</button>`:""}</div>
+      <label class="field" style="margin-top:12px"><span>직접 붙여넣기 <small>예: 김하늘: 3 2 5 1 4 …</small></span><textarea id="gr-paste" rows="4" class="inp" style="width:100%" placeholder="김하늘, 3, 2, 5, 1, 4&#10;이도윤, 3, 1, 5, 2, 4">${esc(G.text)}</textarea></label>
+      <div class="tablebar"><button class="btn" type="button" id="gr-readpaste"${cur?"":" disabled"}>붙여넣은 답안 읽기</button><button class="btn" type="button" id="gr-addrow"${cur?"":" disabled"}>+ 학생 직접 추가</button><span class="rinfo" id="gr-busy" style="margin:0">${esc(G.busy||"")}</span></div>
+      ${cur?grid:""}</section>
+    <section class="card"><h3>채점 · 피드백 옵션</h3>
+      <div class="wbgrid"><label class="wbcard${G.useAi?" on":""}"><input type="checkbox" data-gropt="useAi"${G.useAi?" checked":""}><span><b>서술형 AI 채점</b><small>서술형·영작은 모범 답안과 비교해 정답 · 부분 점수(0.5) · 오답으로 채점하고 이유를 적습니다.</small></span></label>
+      <label class="wbcard${G.fb?" on":""}"><input type="checkbox" data-gropt="fb"${G.fb?" checked":""}><span><b>학생별 상세 피드백</b><small>종합 평가 · 강점 · 보완점 · 학습 계획과, 틀린 문항마다 왜 틀렸을지와 푸는 방법을 적습니다.</small></span></label></div></section>
+    <div class="runbar"><div class="tally" id="gr-tally"></div><span class="spacer"></span><button class="btn primary big" type="button" id="gr-run">채점하고 피드백 만들기</button></div>
+  </div>`;
+}
+/* ---- 채점 ---- */
+function grScoreObj(info,a){ const p=grNorm(a,false); if(!p) return {ok:0,pick:""}; return {ok:String(p)===String(info.ans)?1:0,pick:p}; }
+function grGradePrompt(items){
+  return `당신은 한국 중·고등학교 영어 서술형을 채점하는 교사입니다. 아래 학생 답안을 모범 답안과 비교해 채점하세요. 대소문자 차이·끝 마침표 차이는 무시하고, 철자·문법·어순 오류와 조건 위반은 감점합니다.
+${items.map(x=>`[${x.n}번] 발문: ${x.stem}${x.given?`\n주어진 것: ${x.given}`:""}${x.cond?`\n조건: ${x.cond}`:""}\n모범 답안: ${x.ans}\n학생 답안: ${x.stu||"(무응답)"}`).join("\n\n")}
+
+다음 JSON만 답하세요.
+{"items":[{"n":1,"score":1,"fb":"어디가 맞고 어디가 틀렸는지, 고치면 어떻게 되는지 한국어 1~2문장"}]}
+규칙
+- score는 1(완전히 맞음), 0.5(뜻은 맞지만 문법·철자·조건 일부 오류), 0(틀림 또는 무응답) 중 하나입니다.
+- 모범 답안과 표현이 달라도 뜻과 문법이 맞고 조건을 지켰으면 1점입니다.
+- 모든 번호를 빠짐없이 답합니다.`;
+}
+function grFbPrompt(stu,cur,infos,wrongs,cats){
+  return `당신은 한국 중·고등학교 영어 교사입니다. 한 학생의 시험 결과를 보고 학생이 읽고 바로 공부할 수 있는 상세한 피드백을 쓰세요. 말투는 "~해요/~입니다"처럼 따뜻하되 정확하게, 일반적인 훈계가 아니라 이 학생이 실제로 틀린 문항에 근거해 구체적으로 씁니다.
+
+[학생] ${stu.name} · ${stu.pct}점 (${stu.got}/${stu.total}문항)
+[영역별 정답률]
+${cats.map(c=>`- ${c.cat}: ${c.r}/${c.t} (${Math.round(c.r/c.t*100)}%)`).join("\n")}
+[틀린 문항 ${wrongs.length}개]
+${wrongs.length?wrongs.map(w=>`[${w.n}번] ${w.name}${w.level?` (난이도 ${w.level})`:""}\n발문: ${w.stem}\n학생 답: ${w.pick?(w.write?w.pick:`${CN[+w.pick-1]||w.pick} ${w.pickText||""}`):"(무응답)"}\n정답: ${w.write?w.ansText:`${CN[w.ans-1]} ${w.ansText}`}${w.note?`\n선택지 해설: ${w.note}`:""}\n출제 해설: ${(w.expl||"").replace(/\n/g," ").slice(0,520)}`).join("\n\n"):"(없음 — 모두 맞혔습니다)"}
+
+다음 JSON만 답하세요.
+{"summary":"이 학생의 이번 시험을 한눈에 평가하는 한국어 3~5문장. 점수 의미, 잘한 영역, 가장 아쉬운 영역과 그 이유를 포함",
+ "strengths":["잘한 점 1","잘한 점 2"],
+ "weaknesses":[{"area":"약한 영역 이름(예: 어법 - 시제 일치)","detail":"어떤 문항에서 어떻게 틀렸고 원인이 무엇인지 2~3문장","advice":"이 영역을 고치는 구체적 공부법 1~2문장"}],
+ "plan":["오늘~이번 주 할 일 1","일 2","일 3","일 4"],
+ "items":[{"n":3,"why":"이 학생이 이 선택지를 골랐거나 틀린 이유를 추정해 설명(함정 포인트 포함) 2~3문장","how":"다음에 같은 유형을 풀 때 쓰는 단계별 접근법 2~3문장"}],
+ "message":"학생에게 주는 격려 한마디 1~2문장"}
+규칙
+- items에는 위 틀린 문항을 모두, 번호순으로 한 번씩 넣습니다. 틀린 문항이 없으면 빈 배열입니다.
+- why와 how는 문항마다 달라야 하고, 해설에 나온 영어 표현이나 문법 용어를 인용해 구체적으로 씁니다.
+- weaknesses는 틀린 문항을 영역별로 묶어 1~4개, 틀린 것이 없으면 빈 배열입니다. plan은 3~5개이며 오답 영역과 연결합니다.
+- 지문에 없는 사실을 지어내지 않습니다. 모든 설명은 한국어이고 영어는 문항에 나온 그대로 인용합니다.`;
+}
+function grCleanFb(r,wrongs){
+  if(!r||typeof r!=="object"||!hsKo(r.summary)) return null;
+  const arr=(v,n)=>(Array.isArray(v)?v:[]).map(x=>hsStr(x)).filter(x=>x&&hsKo(x)).slice(0,n);
+  const weak=(Array.isArray(r.weaknesses)?r.weaknesses:[]).map(w=>({area:hsStr(w&&w.area),detail:hsStr(w&&w.detail),advice:hsStr(w&&w.advice)})).filter(w=>w.area&&w.detail).slice(0,5);
+  const items={}; (Array.isArray(r.items)?r.items:[]).forEach(x=>{ const n=+(x&&x.n); if(n&&hsKo(hsStr(x.why))) items[n]={why:hsStr(x.why),how:hsStr(x.how)}; });
+  const miss=wrongs.filter(w=>!items[w.n]).length;
+  return {summary:hsStr(r.summary),strengths:arr(r.strengths,4),weaknesses:weak,plan:arr(r.plan,6),items,message:hsStr(r.message),partial:miss>0};
+}
+async function grPool(jobs,run){
+  const q=[...jobs];
+  await Promise.all(Array.from({length:4},async()=>{ while(q.length&&!run.ctl.signal.aborted){ try{ await q.shift()(); }catch(e){ if(e&&e.code==="cancelled") break; } run.done++; renderGrProg(); }}));
+}
+function renderGrProg(){ const el=$("#gr-prog"); const r=state.gr.run; if(!el) return; if(r.running) el.innerHTML=`채점하고 있습니다. ${r.done}/${r.total} 단계 완료 <button class="link danger" type="button" id="gr-stop">중지</button>`; }
+async function grRun(){
+  const G=state.gr, run=G.run; const cur=grCur(); if(!cur){toast("채점할 시험지를 고르세요.");return}
+  const rows=G.rows.filter(r=>Object.keys(r.ans).length); if(!rows.length){toast("학생 답안을 넣어 주세요.");return}
+  if((G.useAi||G.fb)&&!sample){toast("서술형 AI 채점과 상세 피드백은 이 페이지를 Claude 안에서 열어야 합니다.");return}
+  const infos=grInfos(cur.list); const lab=(cur.info.keys.find(k=>k.key===G.sheet)||{}).label||"";
+  run.running=true; run.ctl=new AbortController(); run.done=0; run.total=0;
+  const opts={modelTier:state.tier,signal:run.ctl.signal,cache:false};
+  const docs=rows.map((r,i)=>{
+    const res=infos.map(x=>{ const raw=r.ans[x.n]; if(x.write) return {n:x.n,ok:0,pick:grNorm(raw,true),fb:"",pending:!!(G.useAi&&grNorm(raw,true))};
+      const s=grScoreObj(x,raw); const pickText=s.pick&&/^[1-5]$/.test(s.pick)?(x.opts[+s.pick-1]||""):""; const note=(!s.ok&&s.pick&&/^[1-5]$/.test(s.pick))?(x.notes[+s.pick-1]||""):"";
+      return {n:x.n,ok:s.ok,pick:s.pick,pickText,note}; });
+    return {name:(r.name||"").trim()||`학생 ${i+1}`,ans:r.ans,res,fb:null};
+  });
+  const calc=d=>{ d.got=Math.round(d.res.reduce((a,x)=>a+x.ok,0)*10)/10; d.total=infos.length; d.pct=Math.round(d.got/d.total*1000)/10; };
+  docs.forEach(calc);
+  state.grResult={matId:cur.m.id,matTitle:cur.m.title,sheetKey:G.sheet,sheetLabel:lab,created:Date.now(),qs:infos,docs};
+  state.sub.gr="result"; G.show="all"; renderView();
+  const jobs=[];
+  docs.forEach(d=>{
+    const wr=infos.filter(x=>x.write); const pend=d.res.filter(x=>x.pending);
+    if(G.useAi&&pend.length){
+      jobs.push(async()=>{
+        const items=pend.map(x=>{ const i=infos[x.n-1]; return {n:x.n,stem:i.stem,given:i.given,cond:i.cond,ans:i.ans,stu:x.pick}; });
+        let r=null; for(let a=0;a<2&&!r;a++){ try{ r=await sample.json(grGradePrompt(items),opts); }catch(e){ if(e&&e.code==="cancelled") throw e; } }
+        const got=(r&&Array.isArray(r.items))?r.items:[];
+        pend.forEach(x=>{ const h=got.find(g=>g&&+g.n===x.n); if(h){ const sc=+h.score; x.ok=sc>=0.75?1:sc>=0.25?0.5:0; x.fb=hsStr(h.fb); x.pending=false; } });
+        pend.forEach(x=>{ if(x.pending){ x.fb="AI 채점에 실패했습니다. 직접 확인해 주세요."; x.pending=false; x.ai_err=true; } });
+        calc(d); renderGrSheets();
+      });
+    }
+  });
+  run.total=jobs.length*1+docs.length*(G.fb?1:0); renderGrProg();
+  await grPool(jobs,run);
+  if(G.fb&&!run.ctl.signal.aborted){
+    const fj=docs.map(d=>async()=>{
+      calc(d);
+      const wrongs=d.res.filter(x=>x.ok<1).map(x=>({...infos[x.n-1],pick:x.pick,pickText:x.pickText,note:x.note||x.fb||""}));
+      const catMap={}; d.res.forEach(x=>{ const c=infos[x.n-1].cat; (catMap[c]=catMap[c]||{cat:c,r:0,t:0}); catMap[c].t++; catMap[c].r+=x.ok; });
+      const cats=Object.values(catMap);
+      let fb=null; for(let a=0;a<2&&!fb;a++){ let r=null; try{ r=await sample.json(grFbPrompt(d,cur,infos,wrongs,cats),opts); }catch(e){ if(e&&e.code==="cancelled") throw e; } fb=grCleanFb(r,wrongs); }
+      if(fb) d.fb=fb; renderGrSheets();
+    });
+    await grPool(fj,run);
+  }
+  run.running=false; docs.forEach(calc);
+  if(!run.ctl.signal.aborted){
+    try{ LS.set("bj-gr-last",state.grResult); }catch(e){}
+    const groups=[]; let c0=[],size=0; docs.forEach(d=>{ const n=matBytes(d); if(c0.length&&size+n>150000){groups.push(c0);c0=[];size=0} c0.push(d); size+=n; }); if(c0.length) groups.push(c0);
+    let saved=0; const base=`${cur.m.title}${lab?" · "+lab:""} 채점`;
+    for(let g=0;g<groups.length;g++){ const m=await saveMaterial("grade",groups.length>1?`${base} (${g+1}/${groups.length})`:base,{...state.grResult,docs:groups[g]}); if(m) saved++; }
+    if(saved) toast(`수업자료 › 채점·피드백에 저장했습니다.${groups.length>1?` (${groups.length}개로 나눠 저장)`:""}`);
+  }
+  const el=$("#gr-prog"); if(el) el.innerHTML=`${esc(lab)} · 학생 ${docs.length}명 채점 완료`;
+  renderGrSheets();
+}
+/* ---- 리포트 조판 ---- */
+const grMark=v=>v>=1?"○":v>=0.5?"△":"✕";
+const grCls=v=>v>=1?"ok":v>=0.5?"half":"bad";
+function grBars(list){ return list.map(c=>{ const p=c.t?Math.round(c.r/c.t*100):0; return `<div class="gr-bar"><span class="gr-bl">${esc(c.label)}</span><span class="gr-bt"><i class="${p>=80?"hi":p>=50?"mid":"lo"}" style="width:${p}%"></i></span><span class="gr-bv">${Math.round(c.r*10)/10}/${c.t} · ${p}%</span></div>`; }).join(""); }
+function grCatStats(R,d,key){ const m={}; d.res.forEach(x=>{ const i=R.qs[x.n-1]; const k=i[key]; (m[k]=m[k]||{label:k,r:0,t:0}); m[k].t++; m[k].r+=x.ok; }); return Object.values(m); }
+function grLines(t){ return esc(t).replace(/(【[^】]+】)/g,'<b class="gr-lb">$1</b>').replace(/\n/g,"<br>"); }
+function grStuBlocks(R,d,idx){
+  const B=[]; const fb=d.fb;
+  B.push(`<div class="an-head"><div><div class="an-kicker">${esc(R.matTitle||"")}${R.sheetLabel?" · "+esc(R.sheetLabel):""}</div><h1>${esc(d.name)} 학생 채점 리포트</h1><div class="an-en">정답 ${d.got} / ${d.total}문항</div></div><div class="gr-score"><b>${d.pct}</b><span>점</span></div></div>`);
+  B.push(`<div class="cls-sec"><span>영역별 성취도</span></div>`);
+  B.push(`<div class="gr-two"><div><h4>유형 영역</h4>${grBars(grCatStats(R,d,"cat"))}</div><div><h4>난이도</h4>${grBars(grCatStats(R,d,"level").map(x=>({...x,label:x.label?`난이도 ${x.label}`:"기본"})))}</div></div>`);
+  B.push(`<div class="cls-sec"><span>문항별 채점표</span></div>`);
+  B.push(`<div class="gr-grid">${d.res.map(x=>{ const i=R.qs[x.n-1]; return `<span class="gr-cell ${grCls(x.ok)}" title="${esc(i.name)}"><em>${x.n}</em><b>${grMark(x.ok)}</b><small>${i.write?"서술":esc(x.pick?CN[+x.pick-1]||x.pick:"-")}</small></span>`; }).join("")}</div><div class="gr-legend">○ 정답 · △ 부분 점수 · ✕ 오답 · 칸 아래 글자는 학생이 고른 답</div>`);
+  B.push(`<div class="cls-sec"><span>종합 피드백</span></div>`);
+  if(fb){
+    B.push(`<div class="gr-sum">${esc(fb.summary)}</div>`);
+    if(fb.strengths.length) B.push(`<div class="gr-box good"><h4>잘한 점</h4><ul>${fb.strengths.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`);
+    if(fb.weaknesses.length) fb.weaknesses.forEach((w,k)=>B.push(`<div class="gr-box weak">${k===0?"":""}<h4>보완할 점 · ${esc(w.area)}</h4><p>${esc(w.detail)}</p>${w.advice?`<p class="adv"><b>공부법</b> ${esc(w.advice)}</p>`:""}</div>`));
+    if(fb.plan.length) B.push(`<div class="gr-box gplan"><h4>이번 주 학습 계획</h4><ol>${fb.plan.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`);
+    if(fb.message) B.push(`<div class="gr-msg">${esc(fb.message)}</div>`);
+  } else B.push(`<div class="hs-miss">${state.gr.run.running?"종합 피드백을 만들고 있습니다…":"종합 피드백을 만들지 못했습니다. 새 채점에서 '학생별 상세 피드백'을 켜고 다시 시도해 주세요."}</div>`);
+  const wrong=d.res.filter(x=>x.ok<1);
+  B.push(`<div class="cls-sec gr-newpage"><span>오답 풀이 · 문항별 상세 피드백 (${wrong.length}문항)</span></div>`);
+  if(!wrong.length) B.push(`<div class="gr-sum">모든 문항을 맞혔습니다. 정말 잘했어요!</div>`);
+  wrong.forEach(x=>{ const i=R.qs[x.n-1]; const it=fb&&fb.items&&fb.items[x.n];
+    const stu=i.write?(x.pick||"(무응답)"):(x.pick?`${CN[+x.pick-1]||x.pick} ${esc(x.pickText||"")}`:"(무응답)");
+    const cor=i.write?esc(i.ansText):`${CN[i.ans-1]} ${esc(i.ansText)}`;
+    B.push(`<div class="gr-q ${grCls(x.ok)}"><div class="gr-qh"><b>${x.n}번</b><span class="gr-tag">${esc(i.name)}</span>${i.level?`<span class="gr-tag">난이도 ${esc(i.level)}</span>`:""}<span class="gr-res">${x.ok>=0.5?"부분 점수":"오답"}</span></div>
+      <div class="gr-stem">${esc(i.stem)}</div>
+      <div class="gr-ans"><div><em>내가 쓴 답</em>${i.write?esc(stu):stu}</div><div><em>정답</em>${cor}</div></div>
+      ${x.fb?`<div class="gr-row"><b>채점 의견</b>${esc(x.fb)}</div>`:""}
+      ${x.note&&!i.write?`<div class="gr-row"><b>내가 고른 선택지</b>${esc(x.note)}</div>`:""}
+      ${it?`<div class="gr-row why"><b>왜 틀렸을까</b>${esc(it.why)}</div>${it.how?`<div class="gr-row how"><b>이렇게 풀어요</b>${esc(it.how)}</div>`:""}`:""}
+      ${i.expl?`<div class="gr-expl"><b>출제 해설</b><div>${grLines(i.expl)}</div></div>`:""}
+      ${i.ev?`<div class="gr-row"><b>본문 근거</b><i>${esc(i.ev)}</i></div>`:""}</div>`); });
+  return B;
+}
+function grClassBlocks(R){
+  const B=[]; const ds=R.docs; const n=ds.length;
+  const avg=Math.round(ds.reduce((a,d)=>a+d.pct,0)/n*10)/10;
+  B.push(`<div class="an-head"><div><div class="an-kicker">${esc(R.matTitle||"")}${R.sheetLabel?" · "+esc(R.sheetLabel):""}</div><h1>반 전체 채점 요약</h1><div class="an-en">학생 ${n}명 · 평균 ${avg}점 · 최고 ${Math.max(...ds.map(d=>d.pct))}점 · 최저 ${Math.min(...ds.map(d=>d.pct))}점</div></div><div class="gr-score"><b>${avg}</b><span>평균</span></div></div>`);
+  B.push(`<div class="cls-sec"><span>학생별 점수</span></div>`);
+  B.push(`<table class="gr-ct"><tr><th>학생</th><th>점수</th><th>정답</th><th>가장 약한 영역</th></tr>${[...ds].sort((a,b)=>b.pct-a.pct).map(d=>{ const cs=grCatStats(R,d,"cat").filter(c=>c.t).sort((a,b)=>a.r/a.t-b.r/b.t); const w=cs[0]&&cs[0].r<cs[0].t?`${esc(cs[0].label)} (${Math.round(cs[0].r/cs[0].t*100)}%)`:"-"; return `<tr><td>${esc(d.name)}</td><td><b>${d.pct}</b></td><td>${d.got}/${d.total}</td><td>${w}</td></tr>`; }).join("")}</table>`);
+  const per=R.qs.map(q=>{ let r=0; ds.forEach(d=>{ r+=d.res[q.n-1].ok; }); return {q,r,t:n}; });
+  B.push(`<div class="cls-sec"><span>문항별 정답률 (낮은 순 · 수업에서 다시 설명할 문항)</span></div>`);
+  B.push(`<div class="gr-qrate">${[...per].sort((a,b)=>a.r/a.t-b.r/b.t).slice(0,12).map(x=>{ const p=Math.round(x.r/x.t*100); return `<div class="gr-bar"><span class="gr-bl">${x.q.n}번 ${esc(x.q.name)}</span><span class="gr-bt"><i class="${p>=80?"hi":p>=50?"mid":"lo"}" style="width:${p}%"></i></span><span class="gr-bv">${p}%</span></div>`; }).join("")}</div>`);
+  const cm={}; ds.forEach(d=>grCatStats(R,d,"cat").forEach(c=>{ (cm[c.label]=cm[c.label]||{label:c.label,r:0,t:0}); cm[c.label].r+=c.r; cm[c.label].t+=c.t; }));
+  B.push(`<div class="cls-sec"><span>유형 영역별 반 평균</span></div>`);
+  B.push(`<div>${grBars(Object.values(cm))}</div>`);
+  return B;
+}
+function buildGrPages(){
+  const R=state.grResult; if(!R||!R.docs||!R.docs.length) return [];
+  const m=$("#measure"); m.innerHTML=`<div class="page cls" style="position:static"><div id="bcol" style="width:178mm;display:flow-root"></div><div id="mref" style="height:100mm"></div></div>`;
+  pxPerMm=$("#mref").getBoundingClientRect().height/100||3.7795;
+  const col=$("#bcol"), H=(297-14-18)*pxPerMm*0.985; const pages=[]; let cur=[],used=0;
+  const measure=b=>{ col.innerHTML=b; return col.scrollHeight; };
+  const brk=()=>{ if(cur.length){pages.push(cur);cur=[];used=0} };
+  const run=bl=>bl.forEach((b,i)=>{ if(/gr-newpage/.test(b)) brk(); const h=measure(b); let extra=0; if(/^<div class="cls-sec/.test(b)&&bl[i+1]) extra=Math.min(measure(bl[i+1]),H*0.3); if(cur.length&&used+h+extra>H) brk(); cur.push(b); used+=h; });
+  const sel=state.gr.show;
+  if(sel==="all"){ if(R.docs.length>1){ brk(); run(grClassBlocks(R)); } R.docs.forEach((d,i)=>{ brk(); run(grStuBlocks(R,d,i)); }); }
+  else { const d=R.docs[+sel]||R.docs[0]; brk(); run(grStuBlocks(R,d,0)); }
+  brk(); col.innerHTML="";
+  return pages.map((p,i)=>`<div class="page cls"><div class="cls-body">${p.join("")}</div><div class="an-foot"><img src="${LOGO_FULL}" alt=""><span>${i+1}</span></div></div>`);
+}
+let grToken=0;
+async function renderGrSheets(){
+  const el=$("#gr-sheets"); if(!el) return; const tok=++grToken;
+  try{await document.fonts.ready}catch(e){} if(tok!==grToken) return;
+  if(!state.grResult){ el.innerHTML=`<div class="empty"><h3>아직 채점한 결과가 없습니다</h3><p>시험지를 고르고 학생 답안을 넣은 뒤 '채점하고 피드백 만들기'를 누르세요.</p></div>`; return; }
+  const pages=buildGrPages();
+  el.innerHTML=pages.map((p,i)=>`<div class="frame"><span class="pageno">${i+1} / ${pages.length}</span>${p}</div>`).join("");
+  fitScale("#gr-sheets");
+}
+/* ---- 입력 처리 ---- */
+document.addEventListener("click",async e=>{
+  const t=e.target; if(!t||!t.closest) return; const G=state.gr;
+  if(t.closest("#gr-run")){ if(!G.run.running) grRun(); return; }
+  if(t.closest("#gr-stop")){ if(G.run.ctl) G.run.ctl.abort(); return; }
+  if(t.closest("#gr-new")){ state.sub.gr="new"; renderView(); return; }
+  if(t.closest("#gr-print")){ try{await document.fonts.ready}catch(_){} printPages(buildGrPages(),`${(state.grResult&&state.grResult.matTitle)||""} 채점 리포트`); return; }
+  if(t.closest("#gr-save")){ try{await document.fonts.ready}catch(_){} saveDoc(`${(state.grResult&&state.grResult.matTitle)||""} 채점 리포트`,buildGrPages()); return; }
+  if(t.closest("#gr-addrow")){ G.rows.push({id:grUid(),name:"",ans:{}}); renderView(); return; }
+  const dl=t.closest("[data-grdel]"); if(dl){ G.rows=G.rows.filter(r=>r.id!==dl.dataset.grdel); if(!G.rows.length) G.rows=[{id:grUid(),name:"",ans:{}}]; renderView(); return; }
+  if(t.closest("#gr-readpaste")){ const cur=grCur(); if(!cur) return; const n=grAddRows(grParse(G.text,cur.list.length,""),"붙여넣기"); if(n){G.text="";toast(`학생 ${n}명의 답안을 읽었습니다.`);} else toast("답안을 읽지 못했습니다. 형식 안내를 확인해 주세요."); renderView(); return; }
+  if(t.closest("#gr-tpl")){ const tx=grTemplate(); try{ await navigator.clipboard.writeText(tx); toast("양식을 복사했습니다. 엑셀·메모장에 붙여넣어 쓰세요."); }catch(_){ G.text=tx; renderView(); toast("복사가 막혀 있어 아래 칸에 양식을 넣어 두었습니다."); } return; }
+});
+document.addEventListener("change",async e=>{
+  const t=e.target; if(!t||!t.dataset) return; const G=state.gr;
+  if(t.dataset.grfile){ const fs=[...t.files]; t.value=""; if(fs.length) grReadFiles(fs); return; }
+  if(t.dataset.gr==="mat"){ G.matId=t.value; G.sheet=""; renderView(); return; }
+  if(t.dataset.gr==="sheet"){ G.sheet=t.value; renderView(); return; }
+  if(t.dataset.gropt){ G[t.dataset.gropt]=t.checked; const lb=t.closest("label"); if(lb) lb.classList.toggle("on",t.checked); grTally(); return; }
+  if(t.id==="gr-show"){ G.show=t.value; renderGrSheets(); return; }
+});
+document.addEventListener("input",e=>{
+  const t=e.target; if(!t||!t.dataset) return; const G=state.gr;
+  if(t.id==="gr-paste"){ G.text=t.value; return; }
+  if(t.dataset.grn){ const r=G.rows.find(x=>x.id===t.dataset.grn); if(r){ r.name=t.value; grTally(); } return; }
+  if(t.dataset.grc){ const [id,n]=t.dataset.grc.split(":"); const r=G.rows.find(x=>x.id===id); if(r){ const v=t.value.trim(); if(v) r.ans[+n]=v; else delete r.ans[+n]; if(r.unclear) r.unclear=r.unclear.filter(k=>k!==+n); grTally(); } return; }
+});
+document.addEventListener("dragover",e=>{ if(e.target.closest&&e.target.closest("label.pdrop")&&e.dataTransfer&&[...e.dataTransfer.types].includes("Files")&&e.target.closest("label.pdrop").querySelector("[data-grfile]")) e.preventDefault(); });
+document.addEventListener("drop",e=>{ const z=e.target.closest&&e.target.closest("label.pdrop"); if(!z||!z.querySelector("[data-grfile]")) return; e.preventDefault(); const fs=[...(e.dataTransfer.files||[])]; if(fs.length) grReadFiles(fs); });
+
+
 /* ================= views ================= */
 const ICONS={
   gen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>',
@@ -9784,6 +10161,7 @@ const ICONS={
   wkbk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
   tb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>',
   cr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/></svg>',
+  gr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 9l1.6 1.6L13 7.5M8.5 15.5h7M15 9.5h1.5"/></svg>',
   hs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.500 5.500-1.500 8-.5V18c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5z"/><path d="M12 6v12.500"/></svg>',
   exam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>',
   ls:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h10"/></svg>',
@@ -9800,11 +10178,11 @@ const ICONS={
   att:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14.5l2 2 4-4"/></svg>',
   set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>'
 };
-const VIEWS={att:["관리","출석부"],log:["관리","수업 일지"],gen:["학습","변형문제"],ps:["학습","지문별 시험지"],mt:["학습","모의고사 회차"],rf:["학습","리딩 플로우"],ta:["학습","교사용 정밀 분석"],ls:["학습","수업자료 만들기"],exam:["학습","중등 시험지"],cr:["학습","시험 직전 정리"],hs:["학습","고등 지문 분석"],tb:["학습","고등 교과서"],cls:["학습","수업용 자료"],wkbk:["학습","워크북"],basic:["학습","기초 워크북"],ana:["학습","지문 분석서"],mat:["학습","수업자료"],lib:["자료","원본 보관함"],notes:["자료","교정 노트"],set:["관리","설정"]};
+const VIEWS={att:["관리","출석부"],log:["관리","수업 일지"],gen:["학습","변형문제"],ps:["학습","지문별 시험지"],mt:["학습","모의고사 회차"],rf:["학습","리딩 플로우"],ta:["학습","교사용 정밀 분석"],ls:["학습","수업자료 만들기"],exam:["학습","중등 시험지"],cr:["학습","시험 직전 정리"],hs:["학습","고등 지문 분석"],gr:["학습","채점·피드백"],tb:["학습","고등 교과서"],cls:["학습","수업용 자료"],wkbk:["학습","워크북"],basic:["학습","기초 워크북"],ana:["학습","지문 분석서"],mat:["학습","수업자료"],lib:["자료","원본 보관함"],notes:["자료","교정 노트"],set:["관리","설정"]};
 function renderNav(){
   const item=(v)=>`<button type="button" data-view="${v}"${state.view===v?' aria-current="page"':""}>${ICONS[v]}<span>${VIEWS[v][1]}</span>${v==="mat"&&state.materials.length?`<span class="badge">${state.materials.length}</span>`:v==="lib"?`<span class="badge">${allExams().length}</span>`:""}</button>`;
   const itemLv=lv=>`<button type="button" data-view="gen" data-level="${lv}"${state.view==="gen"&&state.level===lv?' aria-current="page"':""}>${ICONS.gen}<span>${lv==="mid"?"중등 변형문제":"고등 변형문제"}</span></button>`;
-  $("#nav").innerHTML=`<h6>학습</h6>${itemLv("high")}${itemLv("mid")}${item("ps")}${item("mt")}${item("rf")}${item("ta")}${item("ls")}${item("exam")}${item("cr")}${item("wkbk")}${item("tb")}${item("hs")}${item("mat")}<h6>자료</h6>${item("lib")}${item("notes")}<h6>관리</h6>${item("att")}${item("log")}${item("set")}`;
+  $("#nav").innerHTML=`<h6>학습</h6>${itemLv("high")}${itemLv("mid")}${item("ps")}${item("mt")}${item("rf")}${item("ta")}${item("ls")}${item("exam")}${item("cr")}${item("wkbk")}${item("tb")}${item("hs")}${item("gr")}${item("mat")}<h6>자료</h6>${item("lib")}${item("notes")}<h6>관리</h6>${item("att")}${item("log")}${item("set")}`;
   const [g,n0]=VIEWS[state.view]; const n=state.view==="gen"?levelName()+" 변형문제":n0; $("#crumb").innerHTML=`${g}<i>/</i><b>${n}</b>`;
   $("#who").innerHTML=`<span>관리자</span><b>${esc(state.academy||"학원")}</b><span class="av">${esc((state.academy||"B").trim().charAt(0))}</span>`;
 }
@@ -9970,7 +10348,7 @@ function psMat(m){
   const sets=Object.values(by); const sz=sets[0].length;
   return sets.every(a=>a.length===sz&&new Set(a).size===a.length&&a.every(x=>PS_ORDER.includes(x)))&&sz>=4&&(m.title||"").includes("지문별")||false;
 }
-function matKindLabel(k){return ({variant:"변형문제",analysis:"지문 분석서","class":"수업용 자료",workbook:"워크북",basic:"기초 워크북",exam:"중등 시험지",hs:"고등 지문 분석",tb:"고등 교과서",cr:"시험 직전 정리"})[k]||k}
+function matKindLabel(k){return ({variant:"변형문제",analysis:"지문 분석서","class":"수업용 자료",workbook:"워크북",basic:"기초 워크북",exam:"중등 시험지",hs:"고등 지문 분석",tb:"고등 교과서",cr:"시험 직전 정리",grade:"채점·피드백"})[k]||k}
 function matSummary(m){
   if(m.kind==="variant"){
     const qs=(m.data&&m.data.questions)||[];
@@ -9990,7 +10368,7 @@ function viewMat(){
   const folders=[...new Set(all.map(m=>m.folder||"기본 폴더"))];
   const shown=byKind.filter(m=>(state.matFolder==="all"||(m.folder||"기본 폴더")===state.matFolder)&&(!q||String(m.title||"").toLowerCase().includes(q)));
   const f=(k,l,n)=>`<button type="button" class="f" data-folder="${esc(k)}" aria-pressed="${state.matFolder===k}"><span>${esc(l)}</span><span>${n}</span></button>`;
-  const tabs=[["all","전체"],["variant","변형문제"],["ps","지문별 시험지"],["analysis","분석서"],["class","수업용 자료"],["workbook","워크북"],["basic","기초 워크북"],["exam","중등 시험지"],["cr","시험 직전 정리"],["hs","고등 지문 분석"],["tb","고등 교과서"]];
+  const tabs=[["all","전체"],["variant","변형문제"],["ps","지문별 시험지"],["analysis","분석서"],["class","수업용 자료"],["workbook","워크북"],["basic","기초 워크북"],["exam","중등 시험지"],["cr","시험 직전 정리"],["hs","고등 지문 분석"],["tb","고등 교과서"],["grade","채점·피드백"]];
   return `<div class="phead"><div><h1>수업자료</h1><p>그동안 만든 변형문제, 분석서, 수업용 자료가 모두 여기에 남습니다. ${db?"이 페이지를 쓰는 선생님들과 함께 봅니다.":"지금은 이 브라우저에만 저장됩니다."}</p></div></div>
   <div class="mat"><aside class="folders"><h4>자료함 폴더 ${folders.length}</h4>${f("all","전체",all.length)}${folders.map(x=>f(x,x,all.filter(m=>(m.folder||"기본 폴더")===x).length)).join("")}</aside>
   <section class="card"><div class="mtabs">${tabs.map(([k,l])=>`<button type="button" data-mkind="${k}" aria-selected="${state.matKind===k}">${l}${k!=="all"?` <span style="color:var(--faint);font-size:11.5px">${all.filter(m=>inKind(m,k)).length}</span>`:""}</button>`).join("")}</div>
@@ -10018,6 +10396,7 @@ function renderView(){
   else if(v==="log") html=viewLog();
   else if(v==="exam") html=viewExam();
   else if(v==="hs") html=viewHs();
+  else if(v==="gr") html=viewGr();
   else if(v==="cr") html=viewCr();
   else if(v==="tb") html=viewTb();
   else if(v==="basic") html=viewBasic();
@@ -10047,6 +10426,7 @@ function renderView(){
   if(v==="tb"){ if(state.sub.tb==="result"){renderTbProgress();renderTbSheets();} else renderTbTally(); }
   if(v==="hs"){ if(state.sub.hs==="result"){renderHsProgress();renderHsSheets();} else renderHsTally(); }
   if(v==="cr"){ if(state.sub.cr==="result"){renderCrProgress();renderCrSheets();} else renderCrTally(); }
+  if(v==="gr"){ if(state.sub.gr==="result"){renderGrProg();renderGrSheets();} else grTally(); }
   if(v==="att") renderAttSheets();
   if(v==="lib"&&state.bulk.items.length) renderBulk();
   renderModal();
@@ -10234,6 +10614,7 @@ document.addEventListener("click",async e=>{
     else if(m.kind==="tb"){state.tbResult={...m.data,days:m.data.docs||[]};state.view="tb";state.sub.tb="result";}
     else if(m.kind==="cr"){state.crResult=m.data;state.view="cr";state.sub.cr="result";}
     else if(m.kind==="hs"){state.hsResult=m.data;state.view="hs";state.sub.hs="result";}
+    else if(m.kind==="grade"){state.grResult=m.data;state.gr.show="all";state.view="gr";state.sub.gr="result";}
     else if(m.kind==="exam"){state.examResult=m.data;state.exam.tab="q";state.view="exam";state.sub.exam="result";}
     else {state.anaResult=m.data;state.view="ana";state.sub.ana="result";}
     persist();renderView();return}
