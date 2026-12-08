@@ -566,7 +566,7 @@ body{background:radial-gradient(1100px 380px at 85% -120px,color-mix(in srgb,var
 .mixrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5e7eb}.mixrow b{min-width:84px}.mixrow input{width:64px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.mixrow{flex-wrap:wrap}.mixrow small{color:#667085;flex-basis:100%;line-height:1.4}.mixsum{margin-top:12px;padding:10px 12px;background:#eef3ff;border-radius:8px;font-size:13px}
 .pg-brand span.rno{display:inline-block;margin-left:3mm;padding:.3mm 3mm;border:.45mm solid #1E4BD2;border-radius:1mm;color:#1E4BD2;font-size:12pt;font-weight:800;letter-spacing:0}.mixkw{padding:9px 0;border-top:1px solid #e5e7eb}.mixkw small{display:block;color:#667085;margin:3px 0 6px;line-height:1.4}.mixkw textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;resize:vertical}
 .ps-pass{margin-bottom:3.5mm}
-.gr-tbl.gr-rev td.l,.gr-tbl.gr-rev th.l{text-align:left}.gr-tbl.gr-rev tr.uc td{background:#fff4d6}.gr-ai{color:#c98a0a;font-size:10px}.gr-tbl.gr-rev td input.ob{width:34px}
+.gr-err{background:#fff1ef;border:1px solid #efc2bb;color:#9b2c1d;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;margin-top:10px}.gr-tbl.gr-rev td.l,.gr-tbl.gr-rev th.l{text-align:left}.gr-tbl.gr-rev tr.uc td{background:#fff4d6}.gr-ai{color:#c98a0a;font-size:10px}.gr-tbl.gr-rev td input.ob{width:34px}
 .gr-qtitle{display:flex;align-items:baseline;gap:3mm;border-bottom:.5mm solid #1f2430;padding-bottom:1.6mm;margin-bottom:3mm}.gr-qtitle b{font-size:17pt}.gr-qtitle span{font-size:11pt;font-weight:700}.gr-qtitle em{margin-left:auto;font-style:normal;font-size:9pt;color:#d4503f;font-weight:700}
 .gr-pass{font-family:"Source Serif 4",Georgia,serif;font-size:9.2pt;line-height:1.75;margin-bottom:2.4mm;text-align:justify}.gr-hl{text-decoration:underline;text-decoration-thickness:.5mm;font-weight:700;background:#fff3c4}
 .gr-opts{margin:1.6mm 0}.gr-op{display:grid;grid-template-columns:30mm 1fr;gap:2mm;align-items:center;font-family:"Source Serif 4",Georgia,serif;font-size:9.2pt;margin:.8mm 0}.gr-badge{font-family:inherit;font-size:7.8pt;font-weight:700;text-align:center;border:.3mm solid transparent;border-radius:.8mm;padding:.2mm 0;min-height:4mm}.gr-op.c .gr-badge{color:#1e7e56;border-color:#1e7e56}.gr-op.s .gr-badge{color:#d4503f;border-color:#d4503f}.gr-op.s{color:#d4503f;font-weight:700}.gr-op.c{color:#1e7e56;font-weight:700}
@@ -9980,8 +9980,10 @@ function grExtractPrompt(k,total){
 }
 async function grExtract(files){
   const G=state.gr,F=G.file; if(!files.length) return;
-  if(!sample){toast("사진·PDF 읽기는 이 페이지를 Claude 안에서 열었을 때만 쓸 수 있습니다.");return}
-  const caps=await sample.limits().catch(()=>null); if(!caps||!caps.images){toast("이 화면에서는 사진·PDF를 읽을 수 없습니다. Claude 앱에서 이 페이지를 열어 주세요.");return}
+  const fail=m=>{ F.err=m; F.busy=""; F.reading=false; renderView(); };
+  F.err="";
+  if(!sample) return fail("이 화면에서는 AI를 쓸 수 없어 시험지를 읽지 못합니다. 이 페이지를 Claude(claude.ai) 안에서 로그인한 채로 열어 주세요. 공개 링크나 다른 브라우저에서 열면 AI 기능이 꺼져 있습니다.");
+  const caps=await sample.limits().catch(()=>null); if(!caps||!caps.images) return fail("이 화면은 AI의 사진·PDF 읽기를 지원하지 않습니다. 대신 위쪽 '저장한 변형문제 + 답안표로 채점' 탭에서 학생 답을 표에 입력하거나 CSV·엑셀로 올려 채점할 수 있습니다.");
   F.reading=true; F.busy="파일 준비 중…"; renderGrBusy();
   try{
     const imgs=[];
@@ -9991,10 +9993,10 @@ async function grExtract(files){
       else toast(`${f.name}: PDF와 사진(JPG·PNG)만 읽을 수 있습니다.`); }
     if(!imgs.length){ F.reading=false; F.busy=""; renderView(); return; }
     const per=Math.max(1,Math.min((caps.images.maxCount||2),2)); const chunks=[]; for(let i=0;i<imgs.length;i+=per) chunks.push(imgs.slice(i,i+per));
-    const map=new Map(); let name=""; let fail=0;
+    const map=new Map(); let name=""; let fail=0; F.err="";
     for(let i=0;i<chunks.length;i++){
       F.busy=`시험지 읽는 중… (${i+1}/${chunks.length})`; renderGrBusy();
-      let r=null; for(let a=0;a<2&&!r;a++){ try{ r=await sample.json(grExtractPrompt(i+1,chunks.length),{images:chunks[i],modelTier:"default",cache:false}); }catch(e){ if(e&&["not_granted","rate_limited"].includes(e.code)){ toast(e.code==="rate_limited"?"요청이 많아 잠시 후 다시 시도해 주세요.":"AI 사용 허용이 필요합니다."); a=9; } } }
+      let r=null; for(let a=0;a<2&&!r;a++){ try{ r=await sample.json(grExtractPrompt(i+1,chunks.length),{images:chunks[i],modelTier:"default",cache:false}); }catch(e){ if(e&&["not_granted","rate_limited"].includes(e.code)){ F.err=e.code==="rate_limited"?"요청이 많아 잠시 후 다시 시도해 주세요.":`AI 사용 허용이 필요합니다. (${e.code})`; a=9; } } }
       if(!r||!Array.isArray(r.items)){ fail++; continue; }
       if(!name&&r.name) name=hsStr(r.name);
       r.items.forEach(it=>{ const n=Math.round(+it.n); if(!n||n<1||n>300) return; const type=it.type==="write"?"write":"mc";
@@ -10005,8 +10007,9 @@ async function grExtract(files){
     items.forEach(it=>{ if(!it.passage&&it.sharedWith){ const s=map.get(it.sharedWith); if(s) it.passage=s.passage; } });
     F.items=items.length?items:null; if(name&&!F.name) F.name=name;
     F.title=F.title||(files[0].name||"업로드 시험지").replace(/\.[^.]+$/,"");
-    toast(items.length?`${items.length}문항을 읽었습니다.${fail?` (${fail}개 구간은 읽지 못했습니다)`:""} 아래 표에서 확인하고 고치세요.`:"문항을 읽지 못했습니다. 더 선명한 파일로 다시 올려 보세요.");
-  }catch(e){ toast("파일을 읽는 중 오류가 났습니다."); }
+    if(items.length) toast(`${items.length}문항을 읽었습니다.${fail?` (${fail}개 구간은 읽지 못했습니다)`:""} 아래 표에서 확인하고 고치세요.`);
+    else F.err=F.err||"문항을 읽지 못했습니다. 글자가 선명한 시험지 사진(또는 PDF)으로 다시 올려 보세요.";
+  }catch(e){ F.err="파일을 읽는 중 오류가 났습니다: "+((e&&e.message)||e); }
   F.reading=false; F.busy=""; renderView();
 }
 function grFileInfo(it,pos){
@@ -10083,6 +10086,7 @@ function viewGr(){
       <label class="pdrop"><input type="file" accept=".pdf,application/pdf,image/*" multiple data-grexam="1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
         <span><b>시험지 파일을 여기에 놓거나 눌러서 선택</b><small>PDF · JPG · PNG. 문제와 학생이 표시한 답이 함께 보여야 합니다.</small></span></label>
+      ${F.err?`<div class="gr-err">${esc(F.err)}</div>`:""}
       <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:12px"><label class="field" style="flex:1;min-width:180px"><span>학생 이름 <small>(비우면 파일에서 읽음)</small></span><input class="inp" data-grfname="1" value="${esc(F.name||"")}" placeholder="예: 김하늘"></label></div>
       <label class="field" style="margin-top:10px"><span>정답 직접 입력 <small>(선택 · 시험지에 정답이 없을 때 권장. 예: 1 ③ / 2 ① …)</small></span><textarea class="inp" data-grfkey="1" rows="2" style="width:100%" placeholder="1 3&#10;2 1&#10;3 5">${esc(F.keyText||"")}</textarea></label>
       <div class="tablebar"><button class="btn" type="button" id="gr-fapply"${F.items?"":" disabled"}>정답 적용</button><span class="rinfo" id="gr-busy" style="margin:0">${esc(F.busy||"")}</span></div>
